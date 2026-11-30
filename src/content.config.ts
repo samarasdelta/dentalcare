@@ -30,6 +30,8 @@ const treatments = defineCollection({
     featured: z.boolean().default(false),
     /** true while the text is generic placeholder copy not yet reviewed by the dentist */
     placeholder: z.boolean().default(true),
+    /** set when the treatment is provided together with a partner specialist */
+    partner: l10n.optional(),
     title: l10n,
     summary: l10n,
     whatItIs: l10n,

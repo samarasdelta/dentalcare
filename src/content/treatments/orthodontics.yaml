@@ -1,0 +1,37 @@
+order: 9
+category: orthodontics
+featured: false
+placeholder: true
+partner:
+  el: Η θεραπεία γίνεται σε συνεργασία με εξειδικευμένο ορθοδοντικό.
+  en: Treatment is provided together with a partner orthodontist.
+title:
+  el: Ορθοδοντική
+  en: Orthodontics
+summary:
+  el: Ευθυγράμμιση των δοντιών με σταθερά μηχανήματα ή διάφανους νάρθηκες.
+  en: Straightening teeth with fixed braces or clear aligners.
+whatItIs:
+  el: Τα δόντια μετακινούνται σταδιακά στη σωστή θέση, με σταθερά ορθοδοντικά μηχανήματα ή με σειρά διάφανων, αφαιρούμενων ναρθήκων.
+  en: The teeth are moved gradually into the right position, with fixed braces or a series of clear, removable aligners.
+whoFor:
+  el: Για παιδιά, εφήβους και ενήλικες με συνωστισμό, κενά ή προβλήματα σύγκλεισης. Η κατάλληλη μέθοδος κρίνεται στην ορθοδοντική εξέταση.
+  en: Children, teenagers and adults with crowding, gaps or bite problems. The right method is chosen at the orthodontic examination.
+steps:
+  el:
+    [
+      Ορθοδοντική εξέταση και αποτυπώσεις,
+      Σχέδιο θεραπείας,
+      Τοποθέτηση μηχανημάτων ή ναρθήκων και τακτικοί έλεγχοι,
+      Συγκράτηση του αποτελέσματος,
+    ]
+  en:
+    [
+      Orthodontic examination and impressions,
+      Treatment plan,
+      Fitting braces or aligners with regular reviews,
+      Retainers to hold the result,
+    ]
+aftercare:
+  el: Μετά τη θεραπεία, οι νάρθηκες ή τα σύρματα συγκράτησης κρατούν τα δόντια στη νέα τους θέση.
+  en: After treatment, retainers keep the teeth in their new position.

@@ -1,0 +1,34 @@
+order: 5
+category: restorative
+featured: true
+placeholder: true
+title:
+  el: Σφραγίσματα
+  en: Fillings
+summary:
+  el: Αποκατάσταση τερηδόνας και φθορών με σύνθετες ρητίνες υψηλής ποιότητας, στο χρώμα του δοντιού.
+  en: Treating decay and wear with high-quality, tooth-coloured composite resins.
+whatItIs:
+  el: Αφαιρείται η τερηδόνα και το δόντι αποκαθίσταται με σύνθετη ρητίνη στο χρώμα του, ώστε το σφράγισμα να μη φαίνεται.
+  en: The decay is removed and the tooth is restored with tooth-coloured composite resin, so the filling blends in.
+whoFor:
+  el: Για δόντια με τερηδόνα, μικρά σπασίματα ή παλιά σφραγίσματα που χρειάζονται αντικατάσταση.
+  en: Teeth with decay, small fractures, or old fillings that need replacing.
+steps:
+  el:
+    [
+      Διάγνωση,
+      Τοπική αναισθησία όταν χρειάζεται,
+      Αφαίρεση της τερηδόνας,
+      Έμφραξη με σύνθετη ρητίνη και στίλβωση,
+    ]
+  en:
+    [
+      Diagnosis,
+      Local anaesthetic when needed,
+      Removing the decay,
+      Filling with composite resin and polishing,
+    ]
+aftercare:
+  el: Μπορείτε να φάτε κανονικά μόλις περάσει η αναισθησία. Τυχόν ευαισθησία συνήθως υποχωρεί μέσα σε λίγες μέρες.
+  en: You can eat normally once the anaesthetic wears off. Any sensitivity usually settles within a few days.

@@ -1,4 +1,4 @@
-order: 2
+order: 1
 category: aesthetic
 featured: true
 placeholder: true
@@ -6,29 +6,17 @@ title:
   el: Λεύκανση
   en: Teeth whitening
 summary:
-  el: Λεύκανση υπό την παρακολούθηση της οδοντιάτρου, για φωτεινότερο και φυσικό χρώμα.
-  en: Whitening supervised by the dentist, for a brighter, natural shade.
+  el: Ανοιχτότερο χρώμα δοντιών, έως και 6–8 αποχρώσεις πιο φωτεινό από το αρχικό.
+  en: A lighter tooth colour, up to 6–8 shades brighter than the original.
 whatItIs:
-  el: Εφαρμογή λευκαντικού παράγοντα στο ιατρείο ή στο σπίτι με εξατομικευμένους νάρθηκες.
-  en: A whitening gel applied in the clinic, or at home with custom-made trays.
+  el: Εφαρμογή λευκαντικού παράγοντα στα δόντια υπό την παρακολούθηση της οδοντιάτρου. Η λεύκανση μπορεί να κάνει το χρώμα των δοντιών έως και 6–8 αποχρώσεις πιο ανοιχτό από το αρχικό.
+  en: A whitening agent applied to the teeth under the dentist's supervision. Whitening can make teeth up to 6–8 shades lighter than their original colour.
 whoFor:
-  el: Για υγιή δόντια με δυσχρωμίες. Οι σφραγίσεις και οι στεφάνες δεν λευκαίνονται, γι' αυτό προηγείται εξέταση.
-  en: Healthy teeth with discolouration. Fillings and crowns do not whiten, so an examination comes first.
+  el: Για υγιή δόντια με δυσχρωμίες. Δεν γίνεται σε άτομα κάτω των 16 ετών, σε εγκύους και σε γυναίκες που θηλάζουν. Οι σφραγίσεις και οι θήκες δεν λευκαίνονται, γι' αυτό προηγείται εξέταση.
+  en: Healthy teeth with discolouration. It is not done for people under 16, or during pregnancy or breastfeeding. Fillings and crowns do not whiten, so an examination comes first.
 steps:
-  el:
-    [
-      Εξέταση και καταγραφή του αρχικού χρώματος,
-      Καθαρισμός,
-      Λεύκανση στο ιατρείο ή στο σπίτι,
-      Έλεγχος του αποτελέσματος,
-    ]
-  en:
-    [
-      Examination and recording the starting shade,
-      Cleaning,
-      Whitening in the clinic or at home,
-      Review of the result,
-    ]
+  el: [Εξέταση και καταγραφή του αρχικού χρώματος, Καθαρισμός, Λεύκανση, Έλεγχος του αποτελέσματος]
+  en: [Examination and recording the starting shade, Cleaning, Whitening, Review of the result]
 aftercare:
-  el: Για λίγες μέρες αποφύγετε τον καφέ, το κόκκινο κρασί και το κάπνισμα. Τυχόν ευαισθησία είναι συνήθως παροδική.
-  en: For a few days, avoid coffee, red wine and smoking. Any sensitivity is usually temporary.
+  el: Το πόσο διαρκεί το αποτέλεσμα εξαρτάται από παράγοντες όπως η ηλικία και το κάπνισμα. Για λίγες μέρες αποφύγετε τον καφέ, το κόκκινο κρασί και το κάπνισμα.
+  en: How long the result lasts depends on factors such as age and smoking. For a few days, avoid coffee, red wine and smoking.

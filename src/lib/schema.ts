@@ -6,11 +6,11 @@ export function dentistSchema(lang: Lang, site: URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
-    name: clinic.name,
+    name: clinic.fullName[lang],
     url: new URL(href(lang, '/'), site).href,
     image: new URL(asset('og-default.png'), site).href,
-    telephone: clinic.phone.display,
-    email: clinic.email,
+    telephone: clinic.phone.href.replace('tel:', ''),
+    ...(clinic.email ? { email: clinic.email } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: clinic.address.street[lang],

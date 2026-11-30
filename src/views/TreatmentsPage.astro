@@ -66,6 +66,7 @@ const copy = {
                     <h3>{tr.data.title[lang]}</h3>
                     <p>{tr.data.summary[lang]}</p>
                     <span class="row__meta">
+                      {tr.data.partner && <span class="row__partner">{t('tr.partner')}</span>}
                       {n > 0 && (
                         <span class="tabular">
                           {n === 1 ? t('cases.count.one') : t('cases.count.many', { n })}
@@ -163,6 +164,12 @@ const copy = {
     font-size: var(--t-sm);
     color: var(--c-muted);
     white-space: nowrap;
+  }
+  .row__partner {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--c-line);
+    border-radius: 2px;
+    font-size: var(--t-xs);
   }
   .row :global(.row__arrow) {
     color: var(--c-accent);

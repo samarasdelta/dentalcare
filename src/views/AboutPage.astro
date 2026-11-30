@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import CallBand from '../components/ui/CallBand.astro';
-import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import Icon from '../components/ui/Icon.astro';
 import Gallery from '../components/cases/Gallery.astro';
 import { clinic } from '../data/clinic';
@@ -23,119 +22,120 @@ const t = useT(lang);
 const copy = {
   el: {
     title: 'Το ιατρείο',
-    h1: 'Φροντίδα με χρόνο, σαφείς εξηγήσεις και ακρίβεια',
-    lead: 'Ένα μικρό ιατρείο, όπου η ίδια οδοντίατρος σας παρακολουθεί από την πρώτη εξέταση μέχρι την ολοκλήρωση της θεραπείας.',
+    h1: 'Υγεία και αισθητική, με την ίδια φροντίδα',
+    lead: 'Το ιατρείο βρίσκεται στην οδό Κουσκούρα 8 στη Θεσσαλονίκη. Στόχος είναι η αποκατάσταση της υγείας του στόματος μαζί με ένα φυσικό αισθητικό αποτέλεσμα.',
     description:
-      'Γνωρίστε την οδοντίατρο και το ιατρείο: σπουδές, εξειδίκευση, φιλοσοφία φροντίδας και χώροι.',
+      'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος στη Θεσσαλονίκη: σπουδές, αντικείμενα εστίασης, συνεργάτες ειδικοί και το ιατρείο.',
     bio: [
-      'Εδώ θα μπει η παρουσίαση της οδοντιάτρου, γραμμένη από την ίδια σε πρώτο πρόσωπο. Δύο ή τρεις σύντομες παράγραφοι αρκούν.',
-      'Για παράδειγμα: πώς ξεκίνησε, τι την ενδιαφέρει περισσότερο στη δουλειά της και πώς θέλει να νιώθουν οι ασθενείς όταν φεύγουν από το ιατρείο.',
+      'Η Γκέλλυ Τάγαρη αποφοίτησε από την Οδοντιατρική Σχολή του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης το 1996 και ολοκλήρωσε μεταπτυχιακή εκπαίδευση στην ακίνητη προσθετική.',
+      'Στο ιατρείο γίνονται λευκάνσεις, όψεις ρητίνης και πορσελάνης, θήκες μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου, σφραγίσματα και καθαρισμοί.',
     ],
-    qualTitle: 'Σπουδές και επαγγελματική πορεία',
+    qualTitle: 'Σπουδές',
     quals: [
-      ['[Έτος]', 'Πτυχίο Οδοντιατρικής, [Πανεπιστήμιο]'],
-      ['[Έτος]', 'Μεταπτυχιακές σπουδές ή εξειδίκευση, [Ίδρυμα]'],
-      ['[Έτος]', 'Επαγγελματική εμπειρία, [Ιατρείο ή κλινική]'],
-      ['[Έτος]', 'Μέλος του [Οδοντιατρικού Συλλόγου]'],
+      ['1996', 'Πτυχίο Οδοντιατρικής, Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης'],
+      ['', 'Μεταπτυχιακή εκπαίδευση στην ακίνητη προσθετική'],
     ],
     focusTitle: 'Αντικείμενα εστίασης',
     focus: [
       [
+        'resin-veneers',
+        'Όψεις ρητίνης',
+        'Η πιο απλή, γρήγορη και οικονομική αισθητική αποκατάσταση.',
+      ],
+      [
         'veneers',
-        'Αισθητική οδοντιατρική',
-        'Όψεις, λεύκανση και αισθητικές αποκαταστάσεις με φυσικό αποτέλεσμα.',
+        'Όψεις πορσελάνης',
+        'Λεπτά κελύφη πορσελάνης στην πρόσθια επιφάνεια των δοντιών.',
       ],
-      [
-        'dental-implants',
-        'Εμφυτεύματα',
-        'Αντικατάσταση δοντιών που λείπουν, με προσεκτικό σχεδιασμό.',
-      ],
-      [
-        'clear-aligners',
-        'Ορθοδοντική με νάρθηκες',
-        'Ευθυγράμμιση των δοντιών χωρίς σταθερά σιδεράκια.',
-      ],
+      ['crowns', 'Θήκες', 'Μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου.'],
     ],
-    philTitle: 'Πώς σκεφτόμαστε',
+    philTitle: 'Πώς δουλεύουμε',
     phil: [
       [
-        'Πρώτα η διάγνωση',
-        'Κάθε θεραπεία ξεκινά από μια πλήρη εξέταση και ένα σχέδιο που σας εξηγούμε με απλά λόγια.',
+        'Υγεία και αισθητική μαζί',
+        'Δίνουμε έμφαση τόσο στην αποκατάσταση της υγείας του στόματος όσο και στο αισθητικό αποτέλεσμα.',
       ],
       [
-        'Όσο λιγότερη παρέμβαση γίνεται',
-        'Προτιμάμε τη λύση που διατηρεί όσο περισσότερο φυσικό δόντι γίνεται.',
+        'Ο κατάλληλος ειδικός για κάθε θεραπεία',
+        'Συνεργαζόμαστε με έμπειρους ειδικούς στην ενδοδοντία, την περιοδοντολογία, τα εμφυτεύματα, την ορθοδοντική και την παιδοδοντία.',
       ],
-      ['Ξεκάθαρο κόστος', 'Γνωρίζετε το κόστος και τη διάρκεια της θεραπείας πριν αποφασίσετε.'],
+      [
+        'Αξιόπιστα οδοντοτεχνικά εργαστήρια',
+        'Οι όψεις πορσελάνης και οι θήκες κατασκευάζονται σε συνεργασία με καλά εξοπλισμένα οδοντοτεχνικά εργαστήρια.',
+      ],
     ],
     spaceTitle: 'Ο χώρος',
-    spaceLead:
-      'Φωτεινός, ήσυχος και οργανωμένος, ώστε να νιώθετε άνετα από τη στιγμή που μπαίνετε.',
+    spaceLead: 'Κουσκούρα 8, 1ος όροφος, Θεσσαλονίκη.',
     captions: ['Υποδοχή', 'Χώρος θεραπείας', 'Χρωματολόγιο για την επιλογή απόχρωσης', 'Εργαλεία'],
-    stdTitle: 'Υγιεινή και εξοπλισμός',
+    stdTitle: 'Συνεργάτες ειδικοί',
     std: [
-      'Αποστείρωση εργαλείων σύμφωνα με τα ισχύοντα πρωτόκολλα',
-      'Ψηφιακές ακτινογραφίες',
-      'Ψηφιακή αποτύπωση (ενδοστοματικός σαρωτής)',
-      'Μεγεθυντικά συστήματα για ακριβέστερη εργασία',
+      'Ενδοδοντία (απονευρώσεις)',
+      'Περιοδοντολογία',
+      'Εμφυτεύματα',
+      'Ορθοδοντική',
+      'Παιδοδοντία',
+      'Οδοντοτεχνικά εργαστήρια',
     ],
-    stdNote: 'Ενδεικτική λίστα. Θα συμπληρωθεί με τον πραγματικό εξοπλισμό του ιατρείου.',
+    stdNote: 'Οι θεραπείες αυτές γίνονται σε συνεργασία με εξειδικευμένους συναδέλφους.',
   },
   en: {
     title: 'About',
-    h1: 'Care with time, clear explanations and precision',
-    lead: 'A small clinic where the same dentist looks after you from the first examination to the end of your treatment.',
+    h1: 'Health and aesthetics, with the same care',
+    lead: 'The clinic is at 8 Kouskoura Street in Thessaloniki. The aim is to restore the health of your mouth together with a natural-looking result.',
     description:
-      'Meet the dentist and the clinic: training, areas of focus, philosophy of care and the space.',
+      'Gelly Tagari, dental surgeon in Thessaloniki: training, areas of focus, partner specialists and the clinic.',
     bio: [
-      'This is where the dentist’s introduction will go, written by her in the first person. Two or three short paragraphs are enough.',
-      'For example: how she started, what she enjoys most about her work, and how she wants patients to feel when they leave the clinic.',
+      'Gelly Tagari graduated from the School of Dentistry at the Aristotle University of Thessaloniki in 1996 and completed postgraduate training in fixed prosthodontics.',
+      'The clinic offers whitening, resin and porcelain veneers, metal-ceramic, all-ceramic and zirconia crowns, fillings and cleaning.',
     ],
-    qualTitle: 'Training and experience',
+    qualTitle: 'Training',
     quals: [
-      ['[Year]', 'Degree in Dentistry, [University]'],
-      ['[Year]', 'Postgraduate studies or specialisation, [Institution]'],
-      ['[Year]', 'Professional experience, [Clinic]'],
-      ['[Year]', 'Member of the [Dental Association]'],
+      ['1996', 'Degree in Dentistry, Aristotle University of Thessaloniki'],
+      ['', 'Postgraduate training in fixed prosthodontics'],
     ],
     focusTitle: 'Areas of focus',
     focus: [
       [
-        'veneers',
-        'Aesthetic dentistry',
-        'Veneers, whitening and aesthetic restorations with a natural look.',
+        'resin-veneers',
+        'Resin veneers',
+        'The simplest, quickest and most affordable aesthetic restoration.',
       ],
-      ['dental-implants', 'Implants', 'Replacing missing teeth, with careful planning.'],
-      ['clear-aligners', 'Orthodontics with aligners', 'Straightening teeth without fixed braces.'],
+      ['veneers', 'Porcelain veneers', 'Thin porcelain shells on the front surface of the teeth.'],
+      ['crowns', 'Crowns', 'Metal-ceramic, all-ceramic and zirconia.'],
     ],
     philTitle: 'How we work',
     phil: [
       [
-        'Diagnosis first',
-        'Every treatment starts with a full examination and a plan we explain in plain words.',
+        'Health and aesthetics together',
+        'We give equal weight to restoring the health of your mouth and to the aesthetic result.',
       ],
       [
-        'As little intervention as possible',
-        'We prefer the option that keeps as much natural tooth as possible.',
+        'The right specialist for each treatment',
+        'We work with experienced specialists in endodontics, periodontics, implants, orthodontics and paediatric dentistry.',
       ],
-      ['Clear costs', 'You know the cost and the length of treatment before you decide.'],
+      [
+        'Reliable dental laboratories',
+        'Porcelain veneers and crowns are made with well-equipped dental laboratories.',
+      ],
     ],
     spaceTitle: 'The space',
-    spaceLead: 'Bright, quiet and organised, so you feel at ease from the moment you arrive.',
+    spaceLead: '8 Kouskoura Street, 1st floor, Thessaloniki.',
     captions: [
       'Reception',
       'Treatment room',
       'Shade guide used to choose a tooth colour',
       'Instruments',
     ],
-    stdTitle: 'Hygiene and equipment',
+    stdTitle: 'Partner specialists',
     std: [
-      'Instrument sterilisation following current protocols',
-      'Digital X-rays',
-      'Digital impressions (intraoral scanner)',
-      'Magnification for more precise work',
+      'Endodontics (root canal treatment)',
+      'Periodontics',
+      'Implants',
+      'Orthodontics',
+      'Paediatric dentistry',
+      'Dental laboratories',
     ],
-    stdNote: 'Example list. It will be replaced with the clinic’s actual equipment.',
+    stdNote: 'These treatments are provided together with specialist colleagues.',
   },
 }[lang];
 const placeholderAlt = lang === 'el' ? ' (ενδεικτική εικόνα)' : ' (placeholder image)';
@@ -175,14 +175,13 @@ const gallery = [
       <div class="prose">
         {copy.bio.map((p) => <p>{p}</p>)}
       </div>
-      <PlaceholderBadge lang={lang} />
 
       <h3 class="dentist__h3">{copy.qualTitle}</h3>
       <dl class="quals">
         {
           copy.quals.map(([year, text]) => (
             <div>
-              <dt class="tabular">{year}</dt>
+              <dt class="tabular">{year || '—'}</dt>
               <dd>{text}</dd>
             </div>
           ))

@@ -74,18 +74,23 @@ const copy = {
           <dd>
             <address>
               {clinic.address.street[lang]}<br />
-              {clinic.address.postcode}
-              {clinic.address.city[lang]}
+              {`${clinic.address.postcode} ${clinic.address.city[lang]}`}
             </address>
             <a href={mapsUrl()} target="_blank" rel="noopener">
               {t('cta.openMaps')}<span class="visually-hidden"> {t('a11y.newTab')}</span>
             </a>
           </dd>
         </div>
-        <div>
-          <dt class="eyebrow">{copy.email}</dt>
-          <dd><a href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
-        </div>
+        {
+          clinic.email && (
+            <div>
+              <dt class="eyebrow">{copy.email}</dt>
+              <dd>
+                <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+              </dd>
+            </div>
+          )
+        }
       </dl>
       {clinic.placeholder && <PlaceholderBadge lang={lang} />}
     </div>

@@ -22,9 +22,9 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
 
 <header class="site-header" data-header>
   <div class="container header__inner">
-    <a class="brand" href={href(lang, '/')} aria-label={`${clinic.name}, ${t('nav.home')}`}>
+    <a class="brand" href={href(lang, '/')} aria-label={`${clinic.name[lang]}, ${t('nav.home')}`}>
       <span class="brand__mark" aria-hidden="true"></span>
-      <span class="brand__name">{clinic.name}</span>
+      <span class="brand__name">{clinic.name[lang]}</span>
     </a>
 
     <nav class="header__nav" aria-label={t('nav.main')}>
@@ -74,7 +74,7 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
   <div class="menu__top container">
     <a class="brand" href={href(lang, '/')}>
       <span class="brand__mark" aria-hidden="true"></span>
-      <span class="brand__name">{clinic.name}</span>
+      <span class="brand__name">{clinic.name[lang]}</span>
     </a>
     <button class="menu__close" type="button" data-menu-close>
       <Icon name="close" size={22} />

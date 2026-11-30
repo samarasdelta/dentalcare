@@ -21,7 +21,7 @@ const copy = {
     sections: [
       [
         'Ποιοι είμαστε',
-        `Υπεύθυνος επεξεργασίας είναι το ιατρείο ${clinic.name}, ${clinic.address.street.el}, ${clinic.address.postcode} ${clinic.address.city.el}. Επικοινωνία: ${clinic.email}.`,
+        `Υπεύθυνος επεξεργασίας είναι το ιατρείο ${clinic.fullName.el}, ${clinic.address.street.el}, ${clinic.address.postcode} ${clinic.address.city.el}. Επικοινωνία: ${clinic.email || 'τηλ. ' + clinic.phone.display}.`,
       ],
       [
         'Τι δεδομένα συλλέγει ο ιστότοπος',
@@ -58,7 +58,7 @@ const copy = {
     sections: [
       [
         'Who we are',
-        `The data controller is ${clinic.name}, ${clinic.address.street.en}, ${clinic.address.postcode} ${clinic.address.city.en}. Contact: ${clinic.email}.`,
+        `The data controller is ${clinic.fullName.en}, ${clinic.address.street.en}, ${clinic.address.postcode} ${clinic.address.city.en}. Contact: ${clinic.email || 'phone ' + clinic.phone.display}.`,
       ],
       [
         'What data the website collects',

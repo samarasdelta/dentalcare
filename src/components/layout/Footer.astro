@@ -24,15 +24,22 @@ const links = [
 <footer class="footer band-dark">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <p class="footer__name">{clinic.name}</p>
+      <p class="footer__name">{clinic.name[lang]}</p>
+      <p class="footer__sub">{clinic.fullName[lang].split('–')[1]?.trim()}</p>
       <address>
         {clinic.address.street[lang]}<br />
-        {clinic.address.postcode}
-        {clinic.address.city[lang]}
+        {`${clinic.address.postcode} ${clinic.address.city[lang]}`}
       </address>
       <p class="footer__contact">
-        <a href={clinic.phone.href} class="tabular">{clinic.phone.display}</a><br />
-        <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+        <a href={clinic.phone.href} class="tabular">{clinic.phone.display}</a>
+        {
+          clinic.email && (
+            <>
+              <br />
+              <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+            </>
+          )
+        }
       </p>
     </div>
     <div>
@@ -53,7 +60,7 @@ const links = [
     </nav>
   </div>
   <div class="container footer__bottom">
-    <p>© {year} {clinic.name}. {t('footer.rights')}</p>
+    <p>© {year} {clinic.fullName[lang]}. {t('footer.rights')}</p>
     <p class="footer__meta">
       <a href={href(lang, '/privacy/')}>{t('nav.privacy')}</a>
       <a href={href(other, route)} hreflang={other} lang={other}>{t('lang.switchTo')}</a>
@@ -74,6 +81,11 @@ const links = [
     display: grid;
     align-content: start;
     gap: var(--space-4);
+  }
+  .footer__sub {
+    margin-top: calc(var(--space-3) * -1);
+    color: var(--c-on-dark-muted);
+    font-size: var(--t-sm);
   }
   .footer__name {
     font-family: var(--f-display);

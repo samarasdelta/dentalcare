@@ -43,6 +43,7 @@ const label = t('nav.treatments');
       { label: d.title[lang] },
     ]}
   >
+    {d.partner && <Note>{d.partner[lang]}</Note>}
     {d.placeholder && <PlaceholderBadge lang={lang} />}
   </PageHeader>
 

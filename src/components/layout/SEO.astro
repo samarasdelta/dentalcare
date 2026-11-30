@@ -11,7 +11,7 @@ interface Props {
 }
 const { lang, title, description, route, image, jsonLd = [] } = Astro.props;
 const site = Astro.site!;
-const fullTitle = title === clinic.name ? title : `${title} · ${clinic.name}`;
+const fullTitle = title === clinic.name[lang] ? title : `${title} · ${clinic.name[lang]}`;
 const canonical = new URL(href(lang, route), site).href;
 const alternates = langs.map((l) => ({ lang: l, url: new URL(href(l, route), site).href }));
 const ogImage = new URL(image ?? asset('og-default.png'), site).href;
@@ -25,7 +25,7 @@ const ogImage = new URL(image ?? asset('og-default.png'), site).href;
 {clinic.placeholder && <meta name="robots" content="noindex, follow" />}
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content={clinic.name} />
+<meta property="og:site_name" content={clinic.fullName[lang]} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

@@ -1,7 +1,10 @@
-order: 5
+order: 7
 category: implants
-featured: true
+featured: false
 placeholder: true
+partner:
+  el: Η θεραπεία γίνεται σε συνεργασία με εξειδικευμένο συνεργάτη στα εμφυτεύματα.
+  en: Treatment is provided together with a partner specialist in implants.
 title:
   el: Οδοντικά εμφυτεύματα
   en: Dental implants

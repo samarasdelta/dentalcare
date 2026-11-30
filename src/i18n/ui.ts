@@ -36,7 +36,7 @@ const el = {
   'hours.byAppointment': 'Οι επισκέψεις γίνονται κατόπιν ραντεβού.',
 
   'placeholder.notice':
-    'Δοκιμαστική έκδοση. Τα ονόματα, τα στοιχεία επικοινωνίας, οι εικόνες και τα περιστατικά είναι ενδεικτικά και θα αντικατασταθούν.',
+    'Δοκιμαστική έκδοση. Οι φωτογραφίες, τα περιστατικά και το ωράριο είναι ενδεικτικά και θα αντικατασταθούν.',
   'placeholder.badge': 'Ενδεικτικό',
   'placeholder.case':
     'Ενδεικτικό περιστατικό. Οι εικόνες είναι εικονογραφήσεις και τα στοιχεία είναι παραδείγματα, όχι πραγματικός ασθενής.',
@@ -86,6 +86,7 @@ const el = {
     'Γενικές πληροφορίες. Δεν αντικαθιστούν την εξέταση: το κατάλληλο σχέδιο θεραπείας ορίζεται μετά από διάγνωση.',
   'tr.more': 'Άλλες θεραπείες',
   'tr.learnMore': 'Περισσότερα',
+  'tr.partner': 'Με συνεργάτη ειδικό',
 
   'footer.legal': 'Νομικά',
   'footer.contact': 'Επικοινωνία',
@@ -128,7 +129,7 @@ const en: Record<Key, string> = {
   'hours.byAppointment': 'Visits are by appointment.',
 
   'placeholder.notice':
-    'Preview version. Names, contact details, images and cases are placeholders and will be replaced.',
+    'Preview version. Photos, cases and opening hours are placeholders and will be replaced.',
   'placeholder.badge': 'Placeholder',
   'placeholder.case':
     'Example case. The images are illustrations and the details are examples, not a real patient.',
@@ -178,6 +179,7 @@ const en: Record<Key, string> = {
     'General information only. It does not replace an examination: the right treatment plan is set after a diagnosis.',
   'tr.more': 'Other treatments',
   'tr.learnMore': 'Learn more',
+  'tr.partner': 'With a partner specialist',
 
   'footer.legal': 'Legal',
   'footer.contact': 'Contact',

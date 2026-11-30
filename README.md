@@ -1,14 +1,15 @@
-# Dentalcare
+# Γκέλλυ Τάγαρη – Αισθητική Οδοντιατρική Θεσσαλονίκη
 
-Website for a dental clinic: treatments, a clinical-case portfolio with before/after
-comparisons, information about the dentist and the clinic, and contact details.
-Greek (default) and English.
+Website for the dental clinic of Gelly Tagari in Thessaloniki: treatments, a clinical-case
+portfolio with before/after comparisons, information about the dentist and the clinic, Google
+reviews and contact details. Greek (default) and English.
 
 **Live (preview):** https://samarasdelta.github.io/dentalcare/
 
-> **Placeholder content.** All names, contact details, images, treatments copy and clinical
-> cases are placeholders. A notice is shown on every page and search engines are asked not
-> to index the site until `placeholder` is set to `false` in `src/data/clinic.ts`.
+> **Preview.** Name, address, phone, training and services come from the clinic's own website
+> and directory listings. Photos, clinical cases, opening hours and reviews are still
+> placeholders. A notice is shown on every page and search engines are asked not to index the
+> site until `placeholder` is set to `false` in `src/data/clinic.ts`.
 
 ## Stack
 

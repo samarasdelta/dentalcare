@@ -13,6 +13,7 @@ import { categoryNames, useT } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
 import { getCases, getTreatmentIndex, getTreatments } from '../lib/content';
 import { dentistSchema } from '../lib/schema';
+import { reviews, reviewSummary } from '../data/reviews';
 import heroImg from '../assets/placeholders/dentist-at-work.jpg';
 import portrait from '../assets/placeholders/dentist-portrait.jpg';
 
@@ -30,17 +31,17 @@ const leadTreatment = lead ? tIndex.get(lead.data.treatment.id) : undefined;
 
 const copy = {
   el: {
-    metaTitle: 'Οδοντιατρείο',
+    metaTitle: 'Αισθητική Οδοντιατρική Θεσσαλονίκη',
     description:
-      'Γενική και αισθητική οδοντιατρική σε ένα ήρεμο, σύγχρονο ιατρείο. Δείτε θεραπείες και κλινικά περιστατικά και καλέστε μας για ραντεβού.',
-    eyebrow: `Οδοντιατρείο · ${clinic.address.city.el}`,
+      'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος. Αισθητική οδοντιατρική στη Θεσσαλονίκη: λεύκανση, όψεις ρητίνης και πορσελάνης, θήκες, σφραγίσματα. Κουσκούρα 8, τηλ. 2310 23 38 23.',
+    eyebrow: `Αισθητική οδοντιατρική · ${clinic.address.city.el}`,
     h1: ['Προσεκτική οδοντιατρική, με ', 'φυσικό', ' αποτέλεσμα.'],
-    lead: 'Γενική και αισθητική οδοντιατρική σε ένα ήρεμο ιατρείο. Εξηγούμε κάθε βήμα πριν ξεκινήσουμε, ώστε να αποφασίζετε με σιγουριά.',
+    lead: 'Αισθητική και επανορθωτική οδοντιατρική στη Θεσσαλονίκη, με έμφαση τόσο στην υγεία του στόματος όσο και στο αισθητικό αποτέλεσμα.',
     seeCases: 'Δείτε περιστατικά',
     address: 'Διεύθυνση',
     phone: 'Τηλέφωνο',
     dentistEyebrow: 'Η οδοντίατρος',
-    bio: 'Εδώ θα μπει μια σύντομη παρουσίαση της οδοντιάτρου, γραμμένη από την ίδια: οι σπουδές της, ο τρόπος που δουλεύει και τι μπορεί να περιμένει κάποιος στην πρώτη του επίσκεψη.',
+    bio: 'Απόφοιτος της Οδοντιατρικής Σχολής του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης (1996), με μεταπτυχιακή εκπαίδευση στην ακίνητη προσθετική. Συνεργάζεται με εξειδικευμένους συναδέλφους και οδοντοτεχνικά εργαστήρια, ώστε κάθε θεραπεία να γίνεται από τον κατάλληλο ειδικό.',
     aboutLink: 'Γνωρίστε το ιατρείο',
     trEyebrow: 'Θεραπείες',
     trTitle: 'Από την πρόληψη μέχρι την αποκατάσταση του χαμόγελου',
@@ -62,25 +63,28 @@ const copy = {
       ],
       ['Θεραπεία και παρακολούθηση', 'Ολοκληρώνουμε τη θεραπεία και σας ξαναβλέπουμε για έλεγχο.'],
     ],
-    tsEyebrow: 'Λόγια ασθενών',
-    tsTitle: 'Τι λένε όσοι μας εμπιστεύτηκαν',
-    tsNote: 'Εδώ θα δημοσιευτούν πραγματικές κριτικές, με την άδεια των ασθενών.',
-    tsSlot: 'Θέση για κριτική ασθενούς',
+    tsEyebrow: 'Κριτικές',
+    tsTitle: 'Τι λένε οι ασθενείς μας',
+    tsNote: 'Κριτικές ασθενών από το προφίλ του ιατρείου στο Google.',
+    tsSlot: 'Θέση για κριτική από το Google',
+    tsAll: 'Όλες οι κριτικές στο Google',
+    tsOn: 'στο Google',
+    tsReviews: 'κριτικές',
     vsEyebrow: 'Επισκεφθείτε μας',
     vsTitle: 'Το ραντεβού σας κλείνει με ένα τηλεφώνημα',
   },
   en: {
-    metaTitle: 'Dental clinic',
+    metaTitle: 'Aesthetic Dentistry Thessaloniki',
     description:
-      'General and aesthetic dentistry in a calm, modern clinic. See our treatments and clinical cases, and call us to book.',
-    eyebrow: `Dental clinic · ${clinic.address.city.en}`,
+      'Gelly Tagari, dental surgeon. Aesthetic dentistry in Thessaloniki: whitening, resin and porcelain veneers, crowns, fillings. 8 Kouskoura Street, tel. +30 2310 23 38 23.',
+    eyebrow: `Aesthetic dentistry · ${clinic.address.city.en}`,
     h1: ['Careful dentistry, with ', 'natural', ' results.'],
-    lead: 'General and aesthetic dentistry in a calm clinic. We explain every step before we start, so you can decide with confidence.',
+    lead: 'Aesthetic and restorative dentistry in Thessaloniki, with equal care for the health of your mouth and the look of your smile.',
     seeCases: 'See clinical cases',
     address: 'Address',
     phone: 'Phone',
     dentistEyebrow: 'Your dentist',
-    bio: 'A short introduction to the dentist will go here, in her own words: her training, how she works, and what to expect at a first visit.',
+    bio: 'A graduate of the School of Dentistry at the Aristotle University of Thessaloniki (1996), with postgraduate training in fixed prosthodontics. The practice works with experienced specialists and dental laboratories, so each treatment is carried out by the right expert.',
     aboutLink: 'About the clinic',
     trEyebrow: 'Treatments',
     trTitle: 'From prevention to a restored smile',
@@ -102,10 +106,13 @@ const copy = {
       ],
       ['Treatment and follow-up', 'We complete the treatment and see you again for a check.'],
     ],
-    tsEyebrow: 'Patient words',
+    tsEyebrow: 'Reviews',
     tsTitle: 'What our patients say',
-    tsNote: 'Real reviews will be published here, with our patients’ permission.',
-    tsSlot: 'Space for a patient review',
+    tsNote: 'Patient reviews from the clinic’s Google profile.',
+    tsSlot: 'Space for a Google review',
+    tsAll: 'All reviews on Google',
+    tsOn: 'on Google',
+    tsReviews: 'reviews',
     vsEyebrow: 'Visit us',
     vsTitle: 'Booking takes one phone call',
   },
@@ -192,7 +199,6 @@ const copy = {
         <h2 id="dentist-h">{clinic.dentist.name[lang]}</h2>
         <p class="intro__role">{clinic.dentist.role[lang]}</p>
         <p class="lede">{copy.bio}</p>
-        <PlaceholderBadge lang={lang} />
         <div>
           <Button href={href(lang, '/about/')} variant="secondary" icon="arrow"
             >{copy.aboutLink}</Button
@@ -304,23 +310,64 @@ const copy = {
     </div>
   </section>
 
-  <!-- Testimonials (placeholders until real, consented reviews are supplied) -->
+  <!-- Reviews: real Google reviews from src/data/reviews.ts, placeholder slots until supplied -->
   <section class="section" aria-labelledby="ts-h">
     <div class="container">
       <SectionHead id="ts-h" eyebrow={copy.tsEyebrow} title={copy.tsTitle} lead={copy.tsNote} />
+      {
+        reviewSummary && (
+          <p class="quotes__summary" data-reveal>
+            <span class="stars" aria-hidden="true">
+              ★★★★★
+            </span>
+            <span class="tabular">
+              {reviewSummary.rating.toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB')}
+            </span>
+            · {reviewSummary.count} {copy.tsReviews} {copy.tsOn}
+          </p>
+        )
+      }
       <ul class="quotes">
         {
-          [1, 2, 3].map((n) => (
-            <li class="quotes__slot" data-reveal style={`--reveal-delay: ${(n - 1) * 70}ms`}>
-              <span class="quotes__mark" aria-hidden="true">
-                “
-              </span>
-              <p>{copy.tsSlot}</p>
-              <PlaceholderBadge lang={lang} />
-            </li>
-          ))
+          reviews.length
+            ? reviews.slice(0, 6).map((rv, i) => (
+                <li class="quotes__card" data-reveal style={`--reveal-delay: ${(i % 3) * 70}ms`}>
+                  <span
+                    class="stars"
+                    role="img"
+                    aria-label={
+                      lang === 'el' ? `${rv.rating} από 5 αστέρια` : `${rv.rating} out of 5 stars`
+                    }
+                  >
+                    {'★'.repeat(rv.rating)}
+                    <span class="stars__off">{'★'.repeat(5 - rv.rating)}</span>
+                  </span>
+                  <blockquote lang={rv.lang}>
+                    <p>{rv.text}</p>
+                  </blockquote>
+                  <p class="quotes__by">
+                    <span>{rv.author}</span>
+                    <span class="muted">{rv.date} · Google</span>
+                  </p>
+                </li>
+              ))
+            : [1, 2, 3].map((n) => (
+                <li class="quotes__slot" data-reveal style={`--reveal-delay: ${(n - 1) * 70}ms`}>
+                  <span class="quotes__mark" aria-hidden="true">
+                    “
+                  </span>
+                  <p>{copy.tsSlot}</p>
+                  <PlaceholderBadge lang={lang} />
+                </li>
+              ))
         }
       </ul>
+      <div class="quotes__more">
+        <Button href={clinic.googleProfile} variant="secondary" icon="external" external>
+          {copy.tsAll}
+          <span class="visually-hidden"> {t('a11y.newTab')}</span>
+        </Button>
+      </div>
     </div>
   </section>
 
@@ -332,9 +379,15 @@ const copy = {
         <h2 id="vs-h">{copy.vsTitle}</h2>
         <a class="visit__phone tabular" href={clinic.phone.href}>{clinic.phone.display}</a>
         <address>
-          {clinic.address.street[lang]}, {clinic.address.postcode}
-          {clinic.address.city[lang]}<br />
-          <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+          {clinic.address.street[lang]}, {`${clinic.address.postcode} ${clinic.address.city[lang]}`}
+          {
+            clinic.email && (
+              <>
+                <br />
+                <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+              </>
+            )
+          }
         </address>
         <div class="visit__actions">
           <Button href={mapsUrl()} variant="on-dark" icon="pin" external
@@ -635,6 +688,44 @@ const copy = {
     border: 1px dashed var(--c-line-strong);
     border-radius: var(--radius);
     color: var(--c-muted);
+  }
+  .quotes__card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-6);
+    background: var(--c-surface-soft);
+    border-radius: var(--radius);
+  }
+  .quotes__card blockquote {
+    margin: 0;
+  }
+  .quotes__card blockquote p {
+    font-size: var(--t-md);
+    line-height: 1.55;
+  }
+  .quotes__by {
+    display: grid;
+    gap: 0.15rem;
+    font-size: var(--t-sm);
+  }
+  .stars {
+    color: var(--c-accent);
+    letter-spacing: 0.15em;
+    font-size: 0.95rem;
+  }
+  .stars__off {
+    color: var(--c-line-strong);
+  }
+  .quotes__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: calc(var(--space-5) * -1) 0 var(--space-6);
+    color: var(--c-muted);
+  }
+  .quotes__more {
+    margin-top: var(--space-6);
   }
   .quotes__mark {
     font-family: var(--f-display);
