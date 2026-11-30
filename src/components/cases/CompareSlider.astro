@@ -1,0 +1,283 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { useT } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  before: ImageMetadata;
+  after: ImageMetadata;
+  alt: { before: string; after: string };
+  /** view-transition-name shared with the matching case card */
+  transitionName?: string;
+  sizes?: string;
+  eager?: boolean;
+  id: string;
+}
+const {
+  lang,
+  before,
+  after,
+  alt,
+  transitionName,
+  sizes = '(min-width: 1240px) 1144px, 92vw',
+  eager = false,
+  id,
+} = Astro.props;
+const t = useT(lang);
+const widths = [480, 800, 1200, 1600];
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<figure class="cmp" data-compare data-value-template={t('cases.sliderValue', { n: '{n}' })}>
+  <div
+    class="cmp__stage"
+    style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
+  >
+    <Picture
+      src={before}
+      alt={alt.before}
+      formats={['avif', 'webp']}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+      fetchpriority={eager ? 'high' : undefined}
+      class="cmp__img"
+    />
+    <div class="cmp__after">
+      <Picture
+        src={after}
+        alt={alt.after}
+        formats={['avif', 'webp']}
+        widths={widths}
+        sizes={sizes}
+        loading={loading}
+        class="cmp__img"
+      />
+    </div>
+    <span class="cmp__tag cmp__tag--before" aria-hidden="true">{t('cases.before')}</span>
+    <span class="cmp__tag cmp__tag--after" aria-hidden="true">{t('cases.after')}</span>
+    <div class="cmp__handle" aria-hidden="true"><span></span></div>
+    <input
+      class="cmp__range"
+      type="range"
+      id={`${id}-range`}
+      min="0"
+      max="100"
+      step="1"
+      value="50"
+      aria-label={t('cases.sliderLabel')}
+      aria-valuetext={t('cases.sliderValue', { n: 50 })}
+    />
+  </div>
+  <figcaption class="cmp__controls">
+    <div class="cmp__seg" role="group" aria-label={t('cases.show')}>
+      <button type="button" data-set="100" aria-pressed="false">{t('cases.before')}</button>
+      <button type="button" data-set="50" aria-pressed="true">{t('cases.compare')}</button>
+      <button type="button" data-set="0" aria-pressed="false">{t('cases.after')}</button>
+    </div>
+    <span class="cmp__hint">{t('cases.sliderHint')}</span>
+  </figcaption>
+</figure>
+
+<style>
+  @property --pos {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+  .cmp {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .cmp__stage {
+    --pos: 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #24292b;
+    aspect-ratio: 3 / 2;
+    max-width: 100%;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cmp__stage.is-animating {
+    transition: --pos 520ms var(--ease-out);
+  }
+  .cmp__stage :global(picture),
+  .cmp__stage :global(.cmp__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .cmp__after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .cmp__tag {
+    position: absolute;
+    bottom: 0.9rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(20, 25, 27, 0.72);
+    color: #f4f3ef;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .cmp__tag--before {
+    left: 0.9rem;
+  }
+  .cmp__tag--after {
+    right: 0.9rem;
+  }
+  .cmp__stage.hide-before .cmp__tag--before,
+  .cmp__stage.hide-after .cmp__tag--after {
+    opacity: 0;
+  }
+  .cmp__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #f4f3ef;
+    pointer-events: none;
+  }
+  .cmp__handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46px;
+    height: 46px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #f4f3ef;
+    background: rgba(20, 25, 27, 0.5);
+    backdrop-filter: blur(4px);
+  }
+  .cmp__handle span::before,
+  .cmp__handle span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-block: 5px solid transparent;
+    transform: translateY(-50%);
+  }
+  .cmp__handle span::before {
+    left: 10px;
+    border-right: 6px solid #f4f3ef;
+  }
+  .cmp__handle span::after {
+    right: 10px;
+    border-left: 6px solid #f4f3ef;
+  }
+  /* The range input is the keyboard and screen-reader control; pointer input is handled on the stage. */
+  .cmp__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cmp__stage:has(.cmp__range:focus-visible) .cmp__handle span {
+    outline: 2px solid var(--c-accent-on-dark);
+    outline-offset: 3px;
+  }
+  .cmp__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+  .cmp__seg {
+    display: inline-flex;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cmp__seg button {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--c-ink);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease;
+  }
+  .cmp__seg button + button {
+    border-left: 1px solid var(--c-line-strong);
+  }
+  .cmp__seg button:hover {
+    background: var(--c-surface);
+  }
+  .cmp__seg button[aria-pressed='true'] {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .cmp__hint {
+    font-size: var(--t-sm);
+    color: var(--c-muted);
+  }
+</style>
+
+<script>
+  function init(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>('.cmp__stage')!;
+    const range = root.querySelector<HTMLInputElement>('.cmp__range')!;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-set]');
+    const template = root.dataset.valueTemplate ?? '{n}%';
+
+    const set = (v: number, animate = false) => {
+      v = Math.max(0, Math.min(100, v));
+      stage.classList.toggle('is-animating', animate);
+      stage.style.setProperty('--pos', `${v}%`);
+      stage.classList.toggle('hide-before', v < 14);
+      stage.classList.toggle('hide-after', v > 86);
+      range.value = String(Math.round(v));
+      range.setAttribute('aria-valuetext', template.replace('{n}', String(Math.round(100 - v))));
+      buttons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.set) === Math.round(v))),
+      );
+    };
+
+    range.addEventListener('input', () => set(Number(range.value)));
+    buttons.forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.set), true)));
+
+    let dragging = false;
+    const fromEvent = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      return ((e.clientX - r.left) / r.width) * 100;
+    };
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      set(fromEvent(e));
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (dragging) set(fromEvent(e));
+    });
+    const end = () => (dragging = false);
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('transitionend', () => stage.classList.remove('is-animating'));
+  }
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach(init);
+</script>

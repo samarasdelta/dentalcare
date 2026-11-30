@@ -1,0 +1,45 @@
+order: 3
+featured: false
+placeholder: true
+consent: { obtained: false }
+title:
+  el: Κενά ανάμεσα στα μπροστινά δόντια
+  en: Gaps between the front teeth
+summary:
+  el: Κλείσιμο κενών με ρητίνη, σε μία επίσκεψη και χωρίς τρόχισμα.
+  en: Closing gaps with composite resin in one visit, without drilling.
+treatment: composite-bonding
+category: aesthetic
+teeth: [12, 11, 21, 22]
+visits: 1
+duration: { el: 1 ημέρα, en: 1 day }
+shade: { before: A2, after: A1 }
+concern:
+  el: 'Παράδειγμα: κενά ανάμεσα στα πάνω μπροστινά δόντια, που φαίνονταν σε κάθε χαμόγελο.'
+  en: 'Example: gaps between the upper front teeth, visible in every smile.'
+plan:
+  el: 'Παράδειγμα: προσθήκη ρητίνης στις πλευρές τεσσάρων δοντιών, χωρίς αφαίρεση φυσικής οδοντικής ουσίας.'
+  en: 'Example: adding resin to the sides of four teeth, without removing natural tooth structure.'
+result:
+  el: 'Παράδειγμα: κλειστά κενά και φυσικές αναλογίες, ολοκληρωμένα σε μία επίσκεψη.'
+  en: 'Example: closed gaps and natural proportions, completed in one visit.'
+images:
+  before: ./before.jpg
+  after: ./after.jpg
+  gallery:
+    - {
+        src: ./smile.jpg,
+        caption: { el: Όψη χαμόγελου μετά τη θεραπεία, en: Smile view after treatment },
+      }
+    - { src: ./detail.jpg, caption: { el: Λεπτομέρεια, en: Close-up } }
+alt:
+  before:
+    {
+      el: 'Εικονογράφηση: μπροστινά δόντια με κενά ανάμεσά τους',
+      en: 'Illustration: front teeth with gaps between them',
+    }
+  after:
+    {
+      el: 'Εικονογράφηση: μπροστινά δόντια χωρίς κενά',
+      en: 'Illustration: front teeth with the gaps closed',
+    }

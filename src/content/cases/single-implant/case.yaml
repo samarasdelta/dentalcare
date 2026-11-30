@@ -1,0 +1,44 @@
+order: 4
+featured: true
+placeholder: true
+consent: { obtained: false }
+title:
+  el: Αντικατάσταση ενός μπροστινού δοντιού
+  en: Replacing a single front tooth
+summary:
+  el: Εμφύτευμα και κεραμική στεφάνη στη θέση ενός κεντρικού τομέα που έλειπε.
+  en: An implant and a ceramic crown in place of a missing central incisor.
+treatment: dental-implants
+category: implants
+teeth: [11]
+visits: 5
+duration: { el: 4 μήνες, en: 4 months }
+concern:
+  el: 'Παράδειγμα: ένας μπροστινός τομέας είχε χαθεί και ο ασθενής ήθελε μια σταθερή λύση.'
+  en: 'Example: a front incisor had been lost and the patient wanted a fixed solution.'
+plan:
+  el: 'Παράδειγμα: τρισδιάστατη απεικόνιση, τοποθέτηση εμφυτεύματος, προσωρινό δόντι κατά την επούλωση και τελική κεραμική στεφάνη.'
+  en: 'Example: 3D imaging, implant placement, a temporary tooth while healing, then a final ceramic crown.'
+result:
+  el: 'Παράδειγμα: σταθερό δόντι που ταιριάζει σε σχήμα και χρώμα με το διπλανό του.'
+  en: 'Example: a fixed tooth that matches its neighbour in shape and colour.'
+images:
+  before: ./before.jpg
+  after: ./after.jpg
+  gallery:
+    - {
+        src: ./smile.jpg,
+        caption: { el: Όψη χαμόγελου μετά τη θεραπεία, en: Smile view after treatment },
+      }
+    - { src: ./detail.jpg, caption: { el: Λεπτομέρεια, en: Close-up } }
+alt:
+  before:
+    {
+      el: 'Εικονογράφηση: χαμόγελο με κενό στη θέση ενός μπροστινού δοντιού',
+      en: 'Illustration: a smile with a gap where a front tooth is missing',
+    }
+  after:
+    {
+      el: 'Εικονογράφηση: πλήρες χαμόγελο με το δόντι αντικατεστημένο',
+      en: 'Illustration: a complete smile with the tooth replaced',
+    }

@@ -1,0 +1,41 @@
+---
+import { clinic } from '../../data/clinic';
+import { href, asset, ogLocale, langs, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  route: string;
+  image?: string;
+  jsonLd?: object[];
+}
+const { lang, title, description, route, image, jsonLd = [] } = Astro.props;
+const site = Astro.site!;
+const fullTitle = title === clinic.name ? title : `${title} · ${clinic.name}`;
+const canonical = new URL(href(lang, route), site).href;
+const alternates = langs.map((l) => ({ lang: l, url: new URL(href(l, route), site).href }));
+const ogImage = new URL(image ?? asset('og-default.png'), site).href;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.url} />)}
+<link rel="alternate" hreflang="x-default" href={alternates[0].url} />
+{clinic.placeholder && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={clinic.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={ogLocale[lang]} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="theme-color" content="#f4f3ef" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+<link rel="sitemap" href={asset('sitemap-index.xml')} />
+
+{jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

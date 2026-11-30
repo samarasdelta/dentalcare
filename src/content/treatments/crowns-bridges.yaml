@@ -1,0 +1,34 @@
+order: 6
+category: restorative
+featured: true
+placeholder: true
+title:
+  el: Στεφάνες και γέφυρες
+  en: Crowns and bridges
+summary:
+  el: Αποκατάσταση δοντιών με μεγάλη φθορά ή αντικατάσταση δοντιών που λείπουν, με κεραμικές κατασκευές.
+  en: Restoring heavily worn teeth, or replacing missing ones, with ceramic restorations.
+whatItIs:
+  el: Η στεφάνη καλύπτει ολόκληρο το δόντι για να το προστατεύσει. Η γέφυρα στηρίζεται στα διπλανά δόντια για να καλύψει ένα κενό.
+  en: A crown covers the whole tooth to protect it. A bridge is supported by the neighbouring teeth to fill a gap.
+whoFor:
+  el: Για δόντια με μεγάλες σφραγίσεις, ρωγμές, έντονη φθορά ή μετά από απονεύρωση.
+  en: Teeth with large fillings, cracks or heavy wear, or after root canal treatment.
+steps:
+  el:
+    [
+      Εξέταση και σχέδιο θεραπείας,
+      Προετοιμασία του δοντιού και προσωρινή στεφάνη,
+      Κατασκευή στο εργαστήριο,
+      Συγκόλληση,
+    ]
+  en:
+    [
+      Examination and treatment plan,
+      Preparing the tooth and a temporary crown,
+      Fabrication in the lab,
+      Cementation,
+    ]
+aftercare:
+  el: Βούρτσισμα και καθαρισμός με νήμα ή μεσοδόντια βουρτσάκια, ιδιαίτερα κάτω από τις γέφυρες.
+  en: Brush, and clean with floss or interdental brushes, especially under bridges.

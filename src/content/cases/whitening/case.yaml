@@ -1,0 +1,45 @@
+order: 2
+featured: false
+placeholder: true
+consent: { obtained: false }
+title:
+  el: Δυσχρωμία χωρίς ανάγκη αλλαγής σχήματος
+  en: Discolouration with no need to change shape
+summary:
+  el: Λεύκανση υπό παρακολούθηση, χωρίς καμία παρέμβαση στο σχήμα των δοντιών.
+  en: Supervised whitening, with no change to the shape of the teeth.
+treatment: whitening
+category: aesthetic
+teeth: [13, 12, 11, 21, 22, 23, 33, 32, 31, 41, 42, 43]
+visits: 2
+duration: { el: 3 εβδομάδες, en: 3 weeks }
+shade: { before: A3.5, after: B1 }
+concern:
+  el: 'Παράδειγμα: τα δόντια είχαν υγιές σχήμα, αλλά το χρώμα είχε σκουρύνει με τα χρόνια.'
+  en: 'Example: the teeth had a healthy shape, but their colour had darkened over the years.'
+plan:
+  el: 'Παράδειγμα: καθαρισμός και λεύκανση στο σπίτι με εξατομικευμένους νάρθηκες, με έλεγχο ανά εβδομάδα.'
+  en: 'Example: a clean, then home whitening with custom trays and a weekly review.'
+result:
+  el: 'Παράδειγμα: φωτεινότερο χρώμα, ομοιόμορφο στα πάνω και κάτω δόντια.'
+  en: 'Example: a brighter shade, even across the upper and lower teeth.'
+images:
+  before: ./before.jpg
+  after: ./after.jpg
+  gallery:
+    - {
+        src: ./smile.jpg,
+        caption: { el: Όψη χαμόγελου μετά τη θεραπεία, en: Smile view after treatment },
+      }
+    - { src: ./detail.jpg, caption: { el: Λεπτομέρεια, en: Close-up } }
+alt:
+  before:
+    {
+      el: 'Εικονογράφηση: δόντια σε σκούρα, κιτρινωπή απόχρωση',
+      en: 'Illustration: teeth in a dark, yellowish shade',
+    }
+  after:
+    {
+      el: 'Εικονογράφηση: τα ίδια δόντια σε φωτεινότερη απόχρωση',
+      en: 'Illustration: the same teeth in a lighter shade',
+    }

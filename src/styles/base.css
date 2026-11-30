@@ -1,0 +1,228 @@
+@layer reset, base, layout, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ol,
+  ul {
+    margin: 0;
+  }
+  ul[class],
+  ol[class] {
+    list-style: none;
+    padding: 0;
+  }
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  img {
+    height: auto;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--f-body);
+    font-size: var(--t-base);
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--t-2xl);
+  }
+  h2 {
+    font-size: var(--t-xl);
+  }
+  h3 {
+    font-size: var(--t-lg);
+    line-height: 1.15;
+  }
+  h4 {
+    font-size: var(--t-md);
+    font-weight: 600;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--c-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--dur-fast) ease;
+  }
+  a:hover {
+    color: var(--c-accent-hover);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--c-accent-tint);
+    color: var(--c-ink);
+  }
+  strong,
+  b {
+    font-weight: 600;
+  }
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+  .section {
+    padding-block: var(--section);
+  }
+  .section--tight {
+    padding-block: calc(var(--section) * 0.6);
+  }
+  .band-surface {
+    background: var(--c-surface);
+  }
+  .band-dark {
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+  }
+  .band-dark a {
+    color: var(--c-on-dark);
+  }
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose > * + * {
+    margin-top: 1em;
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .eyebrow {
+    font-family: var(--f-body);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .band-dark .eyebrow {
+    color: var(--c-on-dark-muted);
+  }
+  .lede {
+    font-size: var(--t-md);
+    line-height: 1.55;
+    max-width: 56ch;
+  }
+  .muted {
+    color: var(--c-muted);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scroll reveal: content is visible by default; JS opts elements into the animation. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .js [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Cross-document view transitions: the case card image morphs into the case page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-out);
+  }
+}

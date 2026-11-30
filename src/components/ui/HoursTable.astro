@@ -1,0 +1,83 @@
+---
+import { clinic, weekDays } from '../../data/clinic';
+import { dayNames, useT } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  tone?: 'light' | 'dark';
+}
+const { lang, tone = 'light' } = Astro.props;
+const t = useT(lang);
+const rows = weekDays.map((day) => {
+  const row = clinic.hours.find((r) => r.days.includes(day));
+  return {
+    day,
+    label: dayNames[lang][day],
+    value: row ? row.slots.map(([a, b]) => `${a}–${b}`).join(', ') : null,
+  };
+});
+---
+
+<table class:list={['hours', `hours--${tone}`]}>
+  <caption class="visually-hidden">{t('hours.title')}</caption>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr data-day={r.day}>
+          <th scope="row">{r.label}</th>
+          <td class="tabular">
+            {r.value ?? <span class="hours__closed">{t('hours.closed')}</span>}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .hours {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .hours th,
+  .hours td {
+    text-align: left;
+    font-weight: 400;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .hours td {
+    text-align: right;
+  }
+  .hours--dark th,
+  .hours--dark td {
+    border-bottom-color: var(--c-dark-line);
+  }
+  .hours__closed {
+    color: var(--c-muted);
+  }
+  .hours--dark .hours__closed {
+    color: var(--c-on-dark-muted);
+  }
+  .hours tr.is-today th,
+  .hours tr.is-today td {
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  // Highlight today's row (clinic time zone) as a small convenience.
+  const codes = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  try {
+    const wd = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/Athens' })
+      .format(new Date())
+      .slice(0, 2);
+    const code = codes.find((c) => c === wd);
+    if (code)
+      document
+        .querySelectorAll(`.hours tr[data-day="${code}"]`)
+        .forEach((tr) => tr.classList.add('is-today'));
+  } catch {
+    /* no-op */
+  }
+</script>

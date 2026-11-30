@@ -1,0 +1,692 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Icon from '../components/ui/Icon.astro';
+import MapCard from '../components/ui/MapCard.astro';
+import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
+import CompareSlider from '../components/cases/CompareSlider.astro';
+import CaseCard from '../components/cases/CaseCard.astro';
+import { clinic, mapsUrl } from '../data/clinic';
+import { categoryNames, useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { getCases, getTreatmentIndex, getTreatments } from '../lib/content';
+import { dentistSchema } from '../lib/schema';
+import heroImg from '../assets/placeholders/dentist-at-work.jpg';
+import portrait from '../assets/placeholders/dentist-portrait.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const treatments = (await getTreatments()).filter((x) => x.data.featured).slice(0, 6);
+const tIndex = await getTreatmentIndex();
+const featured = (await getCases()).filter((c) => c.data.featured);
+const [lead, ...more] = featured;
+const leadTreatment = lead ? tIndex.get(lead.data.treatment.id) : undefined;
+
+const copy = {
+  el: {
+    metaTitle: 'Οδοντιατρείο',
+    description:
+      'Γενική και αισθητική οδοντιατρική σε ένα ήρεμο, σύγχρονο ιατρείο. Δείτε θεραπείες και κλινικά περιστατικά και καλέστε μας για ραντεβού.',
+    eyebrow: `Οδοντιατρείο · ${clinic.address.city.el}`,
+    h1: ['Προσεκτική οδοντιατρική, με ', 'φυσικό', ' αποτέλεσμα.'],
+    lead: 'Γενική και αισθητική οδοντιατρική σε ένα ήρεμο ιατρείο. Εξηγούμε κάθε βήμα πριν ξεκινήσουμε, ώστε να αποφασίζετε με σιγουριά.',
+    seeCases: 'Δείτε περιστατικά',
+    address: 'Διεύθυνση',
+    phone: 'Τηλέφωνο',
+    dentistEyebrow: 'Η οδοντίατρος',
+    bio: 'Εδώ θα μπει μια σύντομη παρουσίαση της οδοντιάτρου, γραμμένη από την ίδια: οι σπουδές της, ο τρόπος που δουλεύει και τι μπορεί να περιμένει κάποιος στην πρώτη του επίσκεψη.',
+    aboutLink: 'Γνωρίστε το ιατρείο',
+    trEyebrow: 'Θεραπείες',
+    trTitle: 'Από την πρόληψη μέχρι την αποκατάσταση του χαμόγελου',
+    trAll: 'Όλες οι θεραπείες',
+    csEyebrow: 'Κλινικά περιστατικά',
+    csTitle: 'Η δουλειά μας, πριν και μετά',
+    csAll: 'Όλα τα περιστατικά',
+    prEyebrow: 'Η διαδικασία',
+    prTitle: 'Πώς δουλεύουμε',
+    steps: [
+      ['Επικοινωνία', 'Καλέστε μας για να κλείσουμε ραντεβού σε ώρα που σας εξυπηρετεί.'],
+      [
+        'Εξέταση και διάγνωση',
+        'Εξετάζουμε, συζητάμε τι σας απασχολεί και, αν χρειάζεται, κάνουμε ακτινογραφίες.',
+      ],
+      [
+        'Σχέδιο και κόστος',
+        'Σας εξηγούμε τις επιλογές, τη διάρκεια και το κόστος πριν από οποιαδήποτε θεραπεία.',
+      ],
+      ['Θεραπεία και παρακολούθηση', 'Ολοκληρώνουμε τη θεραπεία και σας ξαναβλέπουμε για έλεγχο.'],
+    ],
+    tsEyebrow: 'Λόγια ασθενών',
+    tsTitle: 'Τι λένε όσοι μας εμπιστεύτηκαν',
+    tsNote: 'Εδώ θα δημοσιευτούν πραγματικές κριτικές, με την άδεια των ασθενών.',
+    tsSlot: 'Θέση για κριτική ασθενούς',
+    vsEyebrow: 'Επισκεφθείτε μας',
+    vsTitle: 'Το ραντεβού σας κλείνει με ένα τηλεφώνημα',
+  },
+  en: {
+    metaTitle: 'Dental clinic',
+    description:
+      'General and aesthetic dentistry in a calm, modern clinic. See our treatments and clinical cases, and call us to book.',
+    eyebrow: `Dental clinic · ${clinic.address.city.en}`,
+    h1: ['Careful dentistry, with ', 'natural', ' results.'],
+    lead: 'General and aesthetic dentistry in a calm clinic. We explain every step before we start, so you can decide with confidence.',
+    seeCases: 'See clinical cases',
+    address: 'Address',
+    phone: 'Phone',
+    dentistEyebrow: 'Your dentist',
+    bio: 'A short introduction to the dentist will go here, in her own words: her training, how she works, and what to expect at a first visit.',
+    aboutLink: 'About the clinic',
+    trEyebrow: 'Treatments',
+    trTitle: 'From prevention to a restored smile',
+    trAll: 'All treatments',
+    csEyebrow: 'Clinical cases',
+    csTitle: 'Our work, before and after',
+    csAll: 'All cases',
+    prEyebrow: 'The process',
+    prTitle: 'How a visit works',
+    steps: [
+      ['Get in touch', 'Call us to book an appointment at a time that suits you.'],
+      [
+        'Examination and diagnosis',
+        'We examine your teeth, talk about your concerns and take X-rays if needed.',
+      ],
+      [
+        'Plan and cost',
+        'We explain your options, how long treatment takes and what it costs, before anything starts.',
+      ],
+      ['Treatment and follow-up', 'We complete the treatment and see you again for a check.'],
+    ],
+    tsEyebrow: 'Patient words',
+    tsTitle: 'What our patients say',
+    tsNote: 'Real reviews will be published here, with our patients’ permission.',
+    tsSlot: 'Space for a patient review',
+    vsEyebrow: 'Visit us',
+    vsTitle: 'Booking takes one phone call',
+  },
+}[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.metaTitle}
+  description={copy.description}
+  route="/"
+  jsonLd={[dentistSchema(lang, Astro.site!)]}
+>
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.h1[0]}<em>{copy.h1[1]}</em>{copy.h1[2]}</h1>
+      <p class="lede">{copy.lead}</p>
+      <div class="hero__actions">
+        <Button href={clinic.phone.href} icon="phone">
+          {t('cta.callUs')}
+          <span class="tabular hero__num">{clinic.phone.display}</span>
+        </Button>
+        <Button href={href(lang, '/cases/')} variant="secondary" icon="arrow"
+          >{copy.seeCases}</Button
+        >
+      </div>
+      <dl class="hero__facts">
+        <div>
+          <dt class="eyebrow">{copy.address}</dt>
+          <dd>
+            <a href={mapsUrl()} target="_blank" rel="noopener">
+              {clinic.address.street[lang]}, {clinic.address.city[lang]}<span
+                class="visually-hidden"
+              >
+                {t('a11y.newTab')}</span
+              >
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow">{t('cta.hours')}</dt>
+          <dd><a href={href(lang, '/contact/#hours')}>{t('hours.title')}</a></dd>
+        </div>
+      </dl>
+    </div>
+    <figure class="hero__media">
+      <Picture
+        src={heroImg}
+        alt={lang === 'el'
+          ? 'Η οδοντίατρος κατά τη διάρκεια θεραπείας (ενδεικτική εικόνα)'
+          : 'The dentist during a treatment (placeholder image)'}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 1000, 1400]}
+        sizes="(min-width: 1240px) 520px, (min-width: 900px) 42vw, 92vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <figcaption>
+        <span>{clinic.dentist.name[lang]}</span>
+        <span class="muted">{clinic.dentist.role[lang]}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Dentist intro -->
+  <section class="section band-surface" aria-labelledby="dentist-h">
+    <div class="container intro">
+      <div class="intro__media" data-reveal>
+        <Picture
+          src={portrait}
+          alt={lang === 'el'
+            ? 'Πορτρέτο της οδοντιάτρου (ενδεικτική εικόνα)'
+            : 'Portrait of the dentist (placeholder image)'}
+          formats={['avif', 'webp']}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 900px) 40vw, 92vw"
+        />
+      </div>
+      <div class="intro__text" data-reveal>
+        <p class="eyebrow">{copy.dentistEyebrow}</p>
+        <h2 id="dentist-h">{clinic.dentist.name[lang]}</h2>
+        <p class="intro__role">{clinic.dentist.role[lang]}</p>
+        <p class="lede">{copy.bio}</p>
+        <PlaceholderBadge lang={lang} />
+        <div>
+          <Button href={href(lang, '/about/')} variant="secondary" icon="arrow"
+            >{copy.aboutLink}</Button
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatments -->
+  <section class="section" aria-labelledby="tr-h">
+    <div class="container">
+      <SectionHead
+        id="tr-h"
+        eyebrow={copy.trEyebrow}
+        title={copy.trTitle}
+        link={{ href: href(lang, '/treatments/'), label: copy.trAll }}
+      />
+      <ul class="tlist">
+        {
+          treatments.map((tr, i) => (
+            <li data-reveal style={`--reveal-delay: ${(i % 3) * 70}ms`}>
+              <a href={href(lang, `/treatments/${tr.id}/`)} class="tlist__item">
+                <span class="tlist__cat">
+                  <span class="tlist__tab" aria-hidden="true" />
+                  {categoryNames[lang][tr.data.category]}
+                </span>
+                <h3>{tr.data.title[lang]}</h3>
+                <p>{tr.data.summary[lang]}</p>
+                <span class="tlist__more">
+                  {t('tr.learnMore')} <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Selected cases -->
+  {
+    lead && (
+      <section class="section cases" aria-labelledby="cs-h">
+        <div class="container">
+          <SectionHead
+            id="cs-h"
+            eyebrow={copy.csEyebrow}
+            title={copy.csTitle}
+            link={{ href: href(lang, '/cases/'), label: copy.csAll }}
+          />
+          <div class="cases__lead" data-reveal>
+            <CompareSlider
+              id="home-compare"
+              lang={lang}
+              before={lead.data.images.before}
+              after={lead.data.images.after}
+              alt={{ before: lead.data.alt.before[lang], after: lead.data.alt.after[lang] }}
+              transitionName={`case-${lead.id}`}
+              sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 92vw"
+            />
+            <div class="cases__info">
+              <p class="eyebrow">
+                {categoryNames[lang][lead.data.category]} · {leadTreatment?.data.title[lang]}
+              </p>
+              <h3>{lead.data.title[lang]}</h3>
+              <p>{lead.data.summary[lang]}</p>
+              {lead.data.placeholder && <PlaceholderBadge lang={lang} />}
+              <div>
+                <Button href={href(lang, `/cases/${lead.id}/`)} variant="secondary" icon="arrow">
+                  {t('cases.view')}
+                </Button>
+              </div>
+            </div>
+          </div>
+          {more.length > 0 && (
+            <div class="cases__more">
+              {more.slice(0, 2).map((c) => (
+                <CaseCard
+                  lang={lang}
+                  entry={c}
+                  treatmentTitle={tIndex.get(c.data.treatment.id)?.data.title[lang] ?? ''}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Process -->
+  <section class="section band-surface" aria-labelledby="pr-h">
+    <div class="container">
+      <SectionHead id="pr-h" eyebrow={copy.prEyebrow} title={copy.prTitle} />
+      <ol class="steps">
+        {
+          copy.steps.map(([title, text], i) => (
+            <li data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+              <span class="steps__n tabular" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonials (placeholders until real, consented reviews are supplied) -->
+  <section class="section" aria-labelledby="ts-h">
+    <div class="container">
+      <SectionHead id="ts-h" eyebrow={copy.tsEyebrow} title={copy.tsTitle} lead={copy.tsNote} />
+      <ul class="quotes">
+        {
+          [1, 2, 3].map((n) => (
+            <li class="quotes__slot" data-reveal style={`--reveal-delay: ${(n - 1) * 70}ms`}>
+              <span class="quotes__mark" aria-hidden="true">
+                “
+              </span>
+              <p>{copy.tsSlot}</p>
+              <PlaceholderBadge lang={lang} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section band-dark" aria-labelledby="vs-h">
+    <div class="container visit">
+      <div class="visit__main" data-reveal>
+        <p class="eyebrow">{copy.vsEyebrow}</p>
+        <h2 id="vs-h">{copy.vsTitle}</h2>
+        <a class="visit__phone tabular" href={clinic.phone.href}>{clinic.phone.display}</a>
+        <address>
+          {clinic.address.street[lang]}, {clinic.address.postcode}
+          {clinic.address.city[lang]}<br />
+          <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+        </address>
+        <div class="visit__actions">
+          <Button href={mapsUrl()} variant="on-dark" icon="pin" external
+            >{t('cta.directions')}</Button
+          >
+          <Button href={href(lang, '/contact/')} variant="on-dark" icon="arrow"
+            >{t('nav.contact')}</Button
+          >
+        </div>
+      </div>
+      <div class="visit__map" data-reveal>
+        <MapCard lang={lang} />
+        <p class="visit__note">{t('hours.byAppointment')}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-7) clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--section);
+  }
+  .hero__text {
+    display: grid;
+    gap: var(--space-5);
+    padding-bottom: var(--space-4);
+  }
+  .hero h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--c-accent);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .hero__num {
+    opacity: 0.85;
+    margin-left: 0.25rem;
+  }
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .hero__facts div {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .hero__facts a {
+    color: var(--c-ink);
+  }
+  .hero__media {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .hero__media :global(.hero__img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .hero__media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    font-size: var(--t-sm);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__media :global(.hero__img) {
+      animation: hero-reveal 1100ms var(--ease-out) both 120ms;
+    }
+    .hero__text > * {
+      animation: rise 700ms var(--ease-out) both;
+    }
+    .hero__text > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+    .hero__text > :nth-child(3) {
+      animation-delay: 140ms;
+    }
+    .hero__text > :nth-child(4) {
+      animation-delay: 200ms;
+    }
+    .hero__text > :nth-child(5) {
+      animation-delay: 260ms;
+    }
+  }
+  @keyframes hero-reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (max-width: 899px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero__media {
+      max-width: 520px;
+    }
+  }
+
+  /* dentist intro */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-7) clamp(2rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .intro__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .intro__text {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .intro__role {
+    color: var(--c-muted);
+    margin-top: calc(var(--space-2) * -1);
+  }
+  @media (max-width: 799px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .intro__media {
+      max-width: 420px;
+    }
+  }
+
+  /* treatments list */
+  .tlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 0 var(--space-6);
+  }
+  .tlist__item {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-3);
+    height: 100%;
+    padding-block: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-ink);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) ease;
+  }
+  .tlist__item:hover {
+    border-top-color: var(--c-ink);
+  }
+  .tlist__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .tlist__tab {
+    width: 6px;
+    height: 14px;
+    border-radius: 2px 2px 5px 5px;
+    background: var(--shade-a3);
+  }
+  .tlist__item h3 {
+    transition: color var(--dur-fast) ease;
+  }
+  .tlist__item:hover h3 {
+    color: var(--c-accent);
+  }
+  .tlist__item p {
+    color: var(--c-muted);
+  }
+  .tlist__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--c-accent);
+  }
+  .tlist__more :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .tlist__item:hover .tlist__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* cases */
+  .cases {
+    border-top: 1px solid var(--c-line);
+  }
+  .cases__lead {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-6) clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .cases__info {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding-top: var(--space-2);
+  }
+  .cases__info p:not(.eyebrow) {
+    color: var(--c-muted);
+  }
+  .cases__more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-6);
+    margin-top: var(--space-8);
+  }
+  @media (max-width: 899px) {
+    .cases__lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 639px) {
+    .cases__more {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* process */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: var(--space-6);
+    counter-reset: none;
+  }
+  .steps li {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--c-ink);
+  }
+  .steps__n {
+    font-family: var(--f-display);
+    font-size: var(--t-xl);
+    line-height: 1;
+    color: var(--c-accent);
+  }
+  .steps h3 {
+    font-family: var(--f-body);
+    font-size: var(--t-md);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .steps p {
+    color: var(--c-muted);
+  }
+
+  /* testimonials */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+  .quotes__slot {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    align-content: start;
+    min-height: 220px;
+    padding: var(--space-6);
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius);
+    color: var(--c-muted);
+  }
+  .quotes__mark {
+    font-family: var(--f-display);
+    font-size: 4rem;
+    line-height: 0.6;
+    color: var(--c-line-strong);
+  }
+
+  /* visit */
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-7) clamp(2rem, 6vw, 6rem);
+  }
+  .visit__main {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    align-content: start;
+  }
+  .visit__phone {
+    font-family: var(--f-display);
+    font-size: var(--t-2xl);
+    font-weight: 300;
+    line-height: 1;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .visit__phone:hover {
+    color: var(--c-accent-on-dark);
+  }
+  .visit address {
+    font-style: normal;
+    color: var(--c-on-dark-muted);
+  }
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .visit__map {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  .visit__note {
+    color: var(--c-on-dark-muted);
+    font-size: var(--t-sm);
+  }
+  @media (max-width: 899px) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

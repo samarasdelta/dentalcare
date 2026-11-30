@@ -1,0 +1,34 @@
+order: 7
+category: restorative
+featured: false
+placeholder: true
+title:
+  el: Απονεύρωση
+  en: Root canal treatment
+summary:
+  el: Θεραπεία του εσωτερικού του δοντιού, ώστε να διατηρηθεί το φυσικό δόντι.
+  en: Treating the inside of the tooth so the natural tooth can be kept.
+whatItIs:
+  el: Αφαιρείται ο φλεγμαίνων ή μολυσμένος πολφός και οι ριζικοί σωλήνες καθαρίζονται και σφραγίζονται.
+  en: Inflamed or infected pulp is removed, and the root canals are cleaned and sealed.
+whoFor:
+  el: Για δόντια με βαθιά τερηδόνα, έντονο πόνο ή απόστημα.
+  en: Teeth with deep decay, severe pain or an abscess.
+steps:
+  el:
+    [
+      Διάγνωση και ακτινογραφία,
+      Τοπική αναισθησία,
+      Καθαρισμός και έμφραξη των ριζικών σωλήνων,
+      Τελική αποκατάσταση του δοντιού,
+    ]
+  en:
+    [
+      Diagnosis and X-ray,
+      Local anaesthetic,
+      Cleaning and filling the root canals,
+      Final restoration of the tooth,
+    ]
+aftercare:
+  el: Ήπια ενόχληση για λίγες μέρες είναι συνηθισμένη. Συχνά προτείνεται στεφάνη για την προστασία του δοντιού.
+  en: Mild discomfort for a few days is common. A crown is often recommended to protect the tooth.

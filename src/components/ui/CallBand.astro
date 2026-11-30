@@ -1,0 +1,79 @@
+---
+import { clinic } from '../../data/clinic';
+import { useT } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+import Button from './Button.astro';
+interface Props {
+  lang: Lang;
+  title?: string;
+  text?: string;
+  secondary?: { href: string; label: string };
+}
+const { lang, title, text, secondary } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="callband band-dark">
+  <div class="container callband__inner" data-reveal>
+    <div class="callband__text">
+      <h2>{title ?? t('cta.callForAppointment')}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <div class="callband__actions">
+      <a class="callband__phone tabular" href={clinic.phone.href}>{clinic.phone.display}</a>
+      <div class="callband__btns">
+        <Button href={clinic.phone.href} variant="primary" icon="phone">{t('cta.call')}</Button>
+        {
+          secondary && (
+            <Button href={secondary.href} variant="on-dark" icon="arrow">
+              {secondary.label}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .callband {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    border-bottom: 1px solid var(--c-dark-line);
+  }
+  .callband__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-6) var(--space-8);
+  }
+  .callband__text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 40rem;
+  }
+  .callband__text p {
+    color: var(--c-on-dark-muted);
+  }
+  .callband__actions {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .callband__phone {
+    font-family: var(--f-display);
+    font-size: var(--t-xl);
+    font-weight: 300;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .callband__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  @media (max-width: 799px) {
+    .callband__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,317 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import Button from '../components/ui/Button.astro';
+import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
+import { clinic } from '../data/clinic';
+import { useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const copy = {
+  el: {
+    title: 'Η επίσκεψή σας',
+    lead: 'Τι να περιμένετε στο πρώτο ραντεβού, πώς λειτουργούν οι πληρωμές και τι να κάνετε αν έχετε έκτακτο πρόβλημα.',
+    description:
+      'Πληροφορίες για την πρώτη επίσκεψη, τις πληρωμές, τα έκτακτα περιστατικά και συχνές ερωτήσεις.',
+    nav: 'Ενότητες',
+    first: 'Το πρώτο ραντεβού',
+    firstText:
+      'Στην πρώτη επίσκεψη γνωριζόμαστε, συζητάμε τι σας απασχολεί και κάνουμε πλήρη εξέταση. Αν χρειάζεται, παίρνουμε ακτινογραφίες. Στο τέλος σας εξηγούμε τι βρήκαμε και τις επιλογές θεραπείας.',
+    bringTitle: 'Τι να φέρετε',
+    bring: [
+      'Ταυτότητα και ΑΜΚΑ',
+      'Λίστα με τα φάρμακα που παίρνετε',
+      'Πρόσφατες οδοντιατρικές ακτινογραφίες, αν έχετε',
+      'Στοιχεία ασφάλισης, αν έχετε ιδιωτική ασφάλιση',
+    ],
+    fees: 'Κόστος και πληρωμή',
+    feesText:
+      'Πριν από κάθε θεραπεία λαμβάνετε γραπτό σχέδιο με το κόστος. Εδώ θα αναφερθούν οι τρόποι πληρωμής που δέχεται το ιατρείο και οι ασφαλιστικοί φορείς ή εταιρείες με τις οποίες συνεργάζεται.',
+    emergency: 'Έκτακτα περιστατικά',
+    emergencyText:
+      'Αν έχετε έντονο πόνο, πρήξιμο ή τραυματισμό σε δόντι, καλέστε μας το συντομότερο. Θα προσπαθήσουμε να σας εξετάσουμε την ίδια μέρα.',
+    emergencyNote:
+      'Εκτός ωραρίου: εδώ θα αναφερθεί τι να κάνει ο ασθενής όταν το ιατρείο είναι κλειστό. Σε περίπτωση σοβαρού τραυματισμού ή δυσκολίας στην αναπνοή ή την κατάποση, καλέστε το 112.',
+    faq: 'Συχνές ερωτήσεις',
+    faqs: [
+      [
+        'Κάθε πότε πρέπει να κάνω έλεγχο;',
+        'Συνήθως κάθε 6 έως 12 μήνες. Η οδοντίατρος θα σας προτείνει το κατάλληλο διάστημα, ανάλογα με την υγεία των δοντιών και των ούλων σας.',
+      ],
+      [
+        'Πονάει η θεραπεία;',
+        'Οι περισσότερες θεραπείες γίνονται με τοπική αναισθησία. Πριν ξεκινήσουμε σας εξηγούμε τι θα νιώσετε και μπορούμε να σταματήσουμε όποτε χρειαστεί.',
+      ],
+      [
+        'Μπορώ να έρθω με το παιδί μου;',
+        'Εδώ θα μπει η απάντηση του ιατρείου για παιδιατρικά περιστατικά.',
+      ],
+      [
+        'Πόσο διαρκεί ένα ραντεβού;',
+        'Εξαρτάται από τη θεραπεία. Όταν κλείνετε ραντεβού, θα σας πούμε πόσο χρόνο να υπολογίζετε.',
+      ],
+      [
+        'Πώς ακυρώνω ή αλλάζω ένα ραντεβού;',
+        'Καλέστε μας όσο νωρίτερα γίνεται, ώστε να δώσουμε την ώρα σε άλλον ασθενή.',
+      ],
+    ],
+  },
+  en: {
+    title: 'Your visit',
+    lead: 'What to expect at your first appointment, how payment works, and what to do if you have a dental emergency.',
+    description:
+      'Information about your first visit, payment, dental emergencies and frequently asked questions.',
+    nav: 'Sections',
+    first: 'Your first appointment',
+    firstText:
+      'At your first visit we get to know you, talk about your concerns and carry out a full examination. If needed, we take X-rays. At the end, we explain what we found and your treatment options.',
+    bringTitle: 'What to bring',
+    bring: [
+      'ID and social security number (AMKA)',
+      'A list of any medicines you take',
+      'Recent dental X-rays, if you have them',
+      'Insurance details, if you have private insurance',
+    ],
+    fees: 'Fees and payment',
+    feesText:
+      'Before any treatment you receive a written plan with the cost. This section will list the payment methods the clinic accepts and the insurers it works with.',
+    emergency: 'Dental emergencies',
+    emergencyText:
+      'If you have severe pain, swelling or an injured tooth, call us as soon as possible. We will try to see you the same day.',
+    emergencyNote:
+      'Out of hours: this is where the clinic will explain what to do when it is closed. For a serious injury, or difficulty breathing or swallowing, call 112.',
+    faq: 'Frequently asked questions',
+    faqs: [
+      [
+        'How often should I have a check-up?',
+        'Usually every 6 to 12 months. The dentist will recommend the right interval for you, based on the health of your teeth and gums.',
+      ],
+      [
+        'Does treatment hurt?',
+        'Most treatments are done under local anaesthetic. Before we start, we explain what you will feel, and we can stop whenever you need.',
+      ],
+      ['Can I bring my child?', 'The clinic’s answer about treating children will go here.'],
+      [
+        'How long is an appointment?',
+        'It depends on the treatment. When you book, we will tell you how much time to allow.',
+      ],
+      [
+        'How do I cancel or change an appointment?',
+        'Please call us as early as you can, so we can offer the time to another patient.',
+      ],
+    ],
+  },
+}[lang];
+const sections = [
+  { id: 'first-visit', label: copy.first },
+  { id: 'fees', label: copy.fees },
+  { id: 'emergencies', label: copy.emergency },
+  { id: 'faq', label: copy.faq },
+];
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/your-visit/">
+  <PageHeader
+    lang={lang}
+    title={copy.title}
+    lead={copy.lead}
+    crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
+  />
+
+  <div class="container visit">
+    <nav class="visit__nav" aria-label={copy.nav}>
+      <ul>
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="visit__content">
+      <section id="first-visit" aria-labelledby="first-h">
+        <h2 id="first-h">{copy.first}</h2>
+        <p class="lede">{copy.firstText}</p>
+        <h3>{copy.bringTitle}</h3>
+        <ul class="ticks">
+          {copy.bring.map((b) => <li>{b}</li>)}
+        </ul>
+      </section>
+
+      <section id="fees" aria-labelledby="fees-h">
+        <h2 id="fees-h">{copy.fees}</h2>
+        <p class="lede">{copy.feesText}</p>
+        <PlaceholderBadge lang={lang} />
+      </section>
+
+      <section id="emergencies" aria-labelledby="em-h" class="em">
+        <h2 id="em-h">{copy.emergency}</h2>
+        <p class="lede">{copy.emergencyText}</p>
+        <div>
+          <Button href={clinic.phone.href} icon="phone"
+            >{t('cta.call')} <span class="tabular">{clinic.phone.display}</span></Button
+          >
+        </div>
+        <p class="muted">{copy.emergencyNote}</p>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">{copy.faq}</h2>
+        <div class="faq">
+          {
+            copy.faqs.map(([q, a]) => (
+              <details>
+                <summary>
+                  <span>{q}</span>
+                  <span class="faq__icon" aria-hidden="true" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <CallBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-7);
+    align-items: start;
+    padding-bottom: var(--section);
+  }
+  .visit__nav {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .visit__nav ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    border-left: 1px solid var(--c-line);
+  }
+  .visit__nav a {
+    display: block;
+    padding: 0.4rem 0 0.4rem 1rem;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    color: var(--c-muted);
+    text-decoration: none;
+    font-size: var(--t-sm);
+  }
+  .visit__nav a:hover {
+    color: var(--c-ink);
+    border-left-color: var(--c-ink);
+  }
+  .visit__content {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .visit__content section {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-ink);
+  }
+  .visit__content h3 {
+    margin-top: var(--space-3);
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ticks li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .ticks li::before {
+    content: '';
+    width: 6px;
+    height: 14px;
+    margin-top: 0.35rem;
+    border-radius: 2px 2px 5px 5px;
+    background: var(--c-accent);
+  }
+  .em {
+    background: var(--c-surface);
+    border-top: 0 !important;
+    padding: var(--space-6) !important;
+    border-radius: var(--radius);
+  }
+  .faq {
+    width: 100%;
+    border-top: 1px solid var(--c-line);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding-block: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--t-md);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: var(--c-ink);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .faq__icon::after {
+    transform: rotate(90deg);
+  }
+  .faq details[open] .faq__icon::after {
+    transform: rotate(0deg);
+  }
+  .faq details p {
+    padding-bottom: var(--space-5);
+    color: var(--c-muted);
+    max-width: var(--measure);
+  }
+  @media (max-width: 799px) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .visit__nav {
+      position: static;
+    }
+  }
+</style>

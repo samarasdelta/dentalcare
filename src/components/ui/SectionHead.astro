@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  link?: { href: string; label: string };
+  level?: 'h1' | 'h2';
+  id?: string;
+}
+const { eyebrow, title, lead, link, level = 'h2', id } = Astro.props;
+const Tag = level;
+---
+
+<header class="shead" data-reveal>
+  <div class="shead__text">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <Tag id={id}>{title}</Tag>
+    {lead && <p class="lede">{lead}</p>}
+  </div>
+  {
+    link && (
+      <a class="shead__link" href={link.href}>
+        {link.label}
+        <Icon name="arrow" size={18} />
+      </a>
+    )
+  }
+</header>
+
+<style>
+  .shead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+    margin-bottom: var(--space-7);
+  }
+  .shead__text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+  }
+  .shead__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.2rem;
+    white-space: nowrap;
+  }
+  .shead__link :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .shead__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+</style>

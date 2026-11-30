@@ -1,0 +1,34 @@
+order: 1
+category: prevention
+featured: true
+placeholder: true
+title:
+  el: Έλεγχος και καθαρισμός
+  en: Check-up and cleaning
+summary:
+  el: Τακτική εξέταση και επαγγελματικός καθαρισμός, ώστε τα προβλήματα να εντοπίζονται νωρίς.
+  en: A regular examination and professional clean, so problems are found early.
+whatItIs:
+  el: Κλινική εξέταση των δοντιών και των ούλων, ακτινογραφίες όταν χρειάζονται, και αφαίρεση πέτρας και χρωστικών.
+  en: A clinical examination of teeth and gums, X-rays when needed, and removal of tartar and stains.
+whoFor:
+  el: Για όλους. Συνήθως γίνεται κάθε 6 έως 12 μήνες. Το κατάλληλο διάστημα για εσάς το ορίζει η οδοντίατρος.
+  en: Everyone. It is usually done every 6 to 12 months. The dentist will recommend the right interval for you.
+steps:
+  el:
+    [
+      Ιστορικό και συζήτηση,
+      Εξέταση δοντιών και ούλων,
+      Καθαρισμός και στίλβωση,
+      Οδηγίες φροντίδας στο σπίτι,
+    ]
+  en:
+    [
+      Medical history and discussion,
+      Examination of teeth and gums,
+      Cleaning and polishing,
+      Advice for home care,
+    ]
+aftercare:
+  el: Μπορείτε να φάτε κανονικά. Αν υπάρχει ευαισθησία, συνήθως υποχωρεί μέσα σε λίγες μέρες.
+  en: You can eat normally. Any sensitivity usually settles within a few days.

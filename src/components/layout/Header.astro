@@ -1,0 +1,422 @@
+---
+import { clinic } from '../../data/clinic';
+import { useT } from '../../i18n/ui';
+import { href, type Lang } from '../../i18n/utils';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  lang: Lang;
+  route: string;
+}
+const { lang, route } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === 'el' ? 'en' : 'el';
+const links = [
+  { route: '/about/', label: t('nav.about') },
+  { route: '/treatments/', label: t('nav.treatments') },
+  { route: '/cases/', label: t('nav.cases') },
+  { route: '/your-visit/', label: t('nav.visit') },
+  { route: '/contact/', label: t('nav.contact') },
+];
+const isCurrent = (r: string) => route === r || route.startsWith(r);
+---
+
+<header class="site-header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href={href(lang, '/')} aria-label={`${clinic.name}, ${t('nav.home')}`}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">{clinic.name}</span>
+    </a>
+
+    <nav class="header__nav" aria-label={t('nav.main')}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={href(lang, l.route)} aria-current={isCurrent(l.route) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a
+        class="header__lang"
+        href={href(other, route)}
+        hreflang={other}
+        lang={other}
+        title={t('lang.switchTo')}
+      >
+        <span class="visually-hidden">{t('lang.label')}: </span>{t('lang.switchToShort')}
+      </a>
+      <a class="header__call" href={clinic.phone.href}>
+        <Icon name="phone" size={18} />
+        <span class="visually-hidden">{t('cta.call')}: </span>
+        <span class="tabular">{clinic.phone.display}</span>
+      </a>
+      <button
+        class="header__menu"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+        data-menu-open
+      >
+        <Icon name="menu" size={22} />
+        <span>{t('a11y.menu')}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="site-menu" class="menu" aria-label={t('a11y.menu')}>
+  <div class="menu__top container">
+    <a class="brand" href={href(lang, '/')}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">{clinic.name}</span>
+    </a>
+    <button class="menu__close" type="button" data-menu-close>
+      <Icon name="close" size={22} />
+      <span>{t('a11y.close')}</span>
+    </button>
+  </div>
+  <nav class="menu__nav container" aria-label={t('nav.main')}>
+    <ul>
+      <li>
+        <a href={href(lang, '/')} aria-current={route === '/' ? 'page' : undefined}
+          >{t('nav.home')}</a
+        >
+      </li>
+      {
+        links.map((l) => (
+          <li>
+            <a href={href(lang, l.route)} aria-current={isCurrent(l.route) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="menu__foot container">
+    <a class="menu__call" href={clinic.phone.href}>
+      <Icon name="phone" size={20} />
+      <span
+        ><span class="eyebrow">{t('cta.callForAppointment')}</span><span class="tabular"
+          >{clinic.phone.display}</span
+        ></span
+      >
+    </a>
+    <a class="menu__lang" href={href(other, route)} hreflang={other} lang={other}
+      >{t('lang.switchTo')}</a
+    >
+  </div>
+</dialog>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--c-paper) 92%, transparent);
+    backdrop-filter: saturate(1.2) blur(10px);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition:
+      transform 320ms var(--ease-out),
+      border-color var(--dur-fast) ease;
+    view-transition-name: site-header;
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: var(--c-line);
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+  .header__inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--c-ink);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand__mark {
+    width: 12px;
+    height: 22px;
+    border-radius: 3px 3px 7px 7px;
+    background: var(--c-accent);
+    box-shadow: inset 0 -9px 0 var(--shade-a2);
+  }
+  .brand__name {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .header__nav {
+    margin-inline: auto;
+  }
+  .header__nav ul,
+  .menu__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .header__nav a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--c-ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .header__nav a:hover::after,
+  .header__nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .header__nav a[aria-current='page'] {
+    color: var(--c-accent);
+  }
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .header__lang {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--c-ink);
+    text-decoration: none;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  .header__lang:hover {
+    border-color: var(--c-ink);
+    color: var(--c-ink);
+  }
+  .header__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .header__call:hover {
+    background: var(--c-accent-hover);
+    color: var(--c-on-accent);
+  }
+  .header__menu {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 1080px) {
+    .header__nav,
+    .header__call {
+      display: none;
+    }
+    .header__menu {
+      display: inline-flex;
+    }
+    .header__actions {
+      margin-left: auto;
+    }
+  }
+
+  /* full-screen menu */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    border: 0;
+    background: var(--c-paper);
+    color: var(--c-ink);
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu::backdrop {
+    background: rgba(28, 35, 38, 0.4);
+  }
+  .menu__top {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .menu__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding-inline: 0.25rem;
+  }
+  .menu__nav {
+    flex: 1;
+    padding-block: var(--space-6);
+  }
+  .menu__nav ul {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .menu__nav a {
+    display: block;
+    padding-block: 0.4rem;
+    font-family: var(--f-display);
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .menu__nav a[aria-current='page'] {
+    color: var(--c-accent);
+    font-style: italic;
+  }
+  .menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--c-line);
+  }
+  .menu__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--c-ink);
+    text-decoration: none;
+    font-size: 1.25rem;
+  }
+  .menu__call > span {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .menu__lang {
+    color: var(--c-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu__nav li {
+      animation: menu-in 420ms var(--ease-out) both;
+    }
+    .menu[open] .menu__nav li:nth-child(2) {
+      animation-delay: 30ms;
+    }
+    .menu[open] .menu__nav li:nth-child(3) {
+      animation-delay: 60ms;
+    }
+    .menu[open] .menu__nav li:nth-child(4) {
+      animation-delay: 90ms;
+    }
+    .menu[open] .menu__nav li:nth-child(5) {
+      animation-delay: 120ms;
+    }
+    .menu[open] .menu__nav li:nth-child(6) {
+      animation-delay: 150ms;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.getElementById('site-menu') as HTMLDialogElement | null;
+
+  // Header: add a border once scrolled; hide while scrolling down, show on scroll up.
+  if (header) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 8);
+      const goingDown = y > lastY;
+      header.classList.toggle(
+        'is-hidden',
+        goingDown && y > 240 && !header.contains(document.activeElement),
+      );
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+    update();
+  }
+
+  // Menu: native <dialog> handles focus trapping and Escape.
+  if (menu) {
+    document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu.showModal());
+    menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) menu.close();
+    });
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+      if (e.matches && menu.open) menu.close();
+    });
+  }
+</script>

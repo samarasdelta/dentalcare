@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import Note from '../components/ui/Note.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
+import CaseCard from '../components/cases/CaseCard.astro';
+import { clinic } from '../data/clinic';
+import { categoryNames, useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { getCases, getTreatments, type Treatment } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  entry: Treatment;
+}
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const related = (await getCases()).filter((c) => c.data.treatment.id === entry.id);
+const others = (await getTreatments()).filter((x) => x.id !== entry.id);
+const sameCategory = others.filter((x) => x.data.category === d.category);
+const more = (sameCategory.length ? sameCategory : others).slice(0, 4);
+const label = t('nav.treatments');
+---
+
+<BaseLayout
+  lang={lang}
+  title={d.title[lang]}
+  description={d.summary[lang]}
+  route={`/treatments/${entry.id}/`}
+>
+  <PageHeader
+    lang={lang}
+    eyebrow={categoryNames[lang][d.category]}
+    title={d.title[lang]}
+    lead={d.summary[lang]}
+    crumbs={[
+      { label: t('nav.home'), href: href(lang, '/') },
+      { label, href: href(lang, '/treatments/') },
+      { label: d.title[lang] },
+    ]}
+  >
+    {d.placeholder && <PlaceholderBadge lang={lang} />}
+  </PageHeader>
+
+  <div class="container tr">
+    <article class="tr__body">
+      <section data-reveal>
+        <h2>{t('tr.whatItIs')}</h2>
+        <p>{d.whatItIs[lang]}</p>
+      </section>
+      <section data-reveal>
+        <h2>{t('tr.whoFor')}</h2>
+        <p>{d.whoFor[lang]}</p>
+      </section>
+      <section data-reveal>
+        <h2>{t('tr.howItWorks')}</h2>
+        <ol class="tr__steps">
+          {
+            d.steps[lang].map((step, i) => (
+              <li>
+                <span class="tr__n tabular" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section data-reveal>
+        <h2>{t('tr.aftercare')}</h2>
+        <p>{d.aftercare[lang]}</p>
+      </section>
+      <Note>{t('tr.disclaimer')}</Note>
+    </article>
+
+    <aside class="tr__aside">
+      <div class="tr__card">
+        <p class="eyebrow">{t('cta.callForAppointment')}</p>
+        <a class="tr__phone tabular" href={clinic.phone.href}>{clinic.phone.display}</a>
+        <Button href={clinic.phone.href} icon="phone">{t('cta.call')}</Button>
+        <a href={href(lang, '/your-visit/')} class="tr__visit"
+          >{t('nav.visit')} <Icon name="arrow" size={16} /></a
+        >
+      </div>
+    </aside>
+  </div>
+
+  <section class="section band-surface" aria-labelledby="rel-h">
+    <div class="container">
+      <h2 id="rel-h" class="rel__h">{t('tr.relatedCases')}</h2>
+      {
+        related.length ? (
+          <div class="rel__grid">
+            {related.map((c) => (
+              <CaseCard lang={lang} entry={c} treatmentTitle={d.title[lang]} />
+            ))}
+          </div>
+        ) : (
+          <p class="muted">{t('tr.noCases')}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="container">
+      <h2 id="more-h" class="rel__h">{t('tr.more')}</h2>
+      <ul class="more">
+        {
+          more.map((x) => (
+            <li>
+              <a href={href(lang, `/treatments/${x.id}/`)}>
+                <span class="eyebrow">{categoryNames[lang][x.data.category]}</span>
+                <span class="more__t">{x.data.title[lang]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CallBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .tr {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--space-7) clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding-bottom: var(--section);
+  }
+  .tr__body {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .tr__body section {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .tr__body h2 {
+    font-size: var(--t-lg);
+  }
+  .tr__body p {
+    font-size: var(--t-md);
+    line-height: 1.6;
+  }
+  .tr__steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .tr__steps li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+    font-size: var(--t-md);
+  }
+  .tr__n {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    color: var(--c-accent);
+    line-height: 1;
+  }
+  .tr__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .tr__card {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding: var(--space-6);
+    background: var(--c-surface);
+    border-radius: var(--radius);
+  }
+  .tr__phone {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .tr__visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--t-sm);
+  }
+  .rel__h {
+    margin-bottom: var(--space-6);
+  }
+  .rel__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 0 var(--space-6);
+  }
+  .more a {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .more__t {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    line-height: 1.15;
+    transition: color var(--dur-fast) ease;
+  }
+  .more a:hover .more__t {
+    color: var(--c-accent);
+  }
+  @media (max-width: 899px) {
+    .tr {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tr__aside {
+      position: static;
+    }
+  }
+</style>
