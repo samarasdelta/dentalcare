@@ -36,8 +36,10 @@
   --shade-a35: #cfb287;
   --shade-c1: #d9d3c6;
 
-  --f-display: 'Noto Serif Display', 'Iowan Old Style', Georgia, serif;
-  --f-body: 'Commissioner Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Source Serif 4 (optical sizes) for headings, Inter Tight for text; both include Greek */
+  --f-display: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+  --f-body: 'Inter Tight Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --w-display: 360;
 
   /* fluid type scale (~1.25) */
   --t-xs: 0.75rem;

@@ -14,7 +14,7 @@ Greek (default) and English.
 
 - [Astro](https://astro.build) 7, static output. No UI framework, no backend.
 - Plain CSS with design tokens (`src/styles/tokens.css`).
-- Self-hosted fonts: Noto Serif Display (headings) and Commissioner (text), both with Greek.
+- Self-hosted fonts: Source Serif 4 (headings, with optical sizes) and Inter Tight (text), both with Greek. Heading weight is the `--w-display` token.
 - [PhotoSwipe](https://photoswipe.com) for the image lightbox, loaded on demand.
 - `@astrojs/sitemap` for `sitemap-index.xml`.
 

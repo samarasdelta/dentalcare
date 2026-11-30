@@ -79,7 +79,7 @@
   h2,
   h3 {
     font-family: var(--f-display);
-    font-weight: 300;
+    font-weight: var(--w-display);
     line-height: 1.08;
     letter-spacing: -0.012em;
     text-wrap: balance;
