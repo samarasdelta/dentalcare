@@ -1,0 +1,207 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import 'photoswipe/style.css';
+import { useT } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  lang: Lang;
+  items: { src: ImageMetadata; alt: string; caption?: string; wide?: boolean }[];
+  variant?: 'case' | 'editorial';
+}
+const { lang, items, variant = 'case' } = Astro.props;
+const t = useT(lang);
+const full = await Promise.all(
+  items.map(async (it) => {
+    const width = Math.min(2000, it.src.width);
+    const img = await getImage({ src: it.src, width, format: 'webp' });
+    return {
+      ...it,
+      href: img.src,
+      width,
+      height: Math.round((width * it.src.height) / it.src.width),
+    };
+  }),
+);
+const ui =
+  lang === 'el'
+    ? {
+        close: 'Κλείσιμο',
+        zoom: 'Μεγέθυνση',
+        prev: 'Προηγούμενη',
+        next: 'Επόμενη',
+        error: 'Η εικόνα δεν φορτώθηκε.',
+      }
+    : {
+        close: 'Close',
+        zoom: 'Zoom',
+        prev: 'Previous',
+        next: 'Next',
+        error: 'The image could not be loaded.',
+      };
+---
+
+<div class:list={['gallery', `gallery--${variant}`]} data-gallery data-ui={JSON.stringify(ui)}>
+  {
+    full.map((it) => (
+      <figure class:list={['gallery__item', { 'is-wide': it.wide }]} data-reveal>
+        <a
+          href={it.href}
+          data-pswp-width={it.width}
+          data-pswp-height={it.height}
+          data-caption={it.caption ?? it.alt}
+          aria-label={`${t('cases.enlarge')}: ${it.caption ?? it.alt}`}
+        >
+          <Picture
+            src={it.src}
+            alt={it.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes={
+              it.wide
+                ? '(min-width: 1240px) 760px, 92vw'
+                : '(min-width: 1240px) 380px, (min-width: 700px) 46vw, 92vw'
+            }
+          />
+          <span class="gallery__zoom" aria-hidden="true">
+            <Icon name="zoom" size={18} />
+          </span>
+        </a>
+        {it.caption && <figcaption>{it.caption}</figcaption>}
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: start;
+  }
+  .gallery--case {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+  /* uniform 3:2 thumbnails for clinical views; the lightbox shows the full frame */
+  .gallery--case .gallery__item :global(img) {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .gallery--editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .gallery--editorial .gallery__item {
+    grid-column: span 4;
+  }
+  .gallery--editorial .gallery__item.is-wide {
+    grid-column: span 8;
+  }
+  @media (max-width: 760px) {
+    .gallery--editorial .gallery__item,
+    .gallery--editorial .gallery__item.is-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .gallery__item {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .gallery__item a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    cursor: zoom-in;
+  }
+  .gallery__item :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 900ms var(--ease-out);
+  }
+  .gallery__item a:hover :global(img) {
+    transform: scale(1.02);
+  }
+  .gallery__zoom {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(244, 243, 239, 0.9);
+    color: var(--c-ink);
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .gallery__item a:hover .gallery__zoom,
+  .gallery__item a:focus-visible .gallery__zoom {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .gallery__zoom {
+      opacity: 1;
+    }
+  }
+  .gallery__item figcaption {
+    font-size: var(--t-sm);
+    color: var(--c-muted);
+  }
+</style>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const ui = JSON.parse(gallery.dataset.ui ?? '{}');
+    const lightbox = new PhotoSwipeLightbox({
+      gallery,
+      children: 'a',
+      pswpModule: () => import('photoswipe'),
+      bgOpacity: 0.94,
+      showHideAnimationType: 'fade',
+      closeTitle: ui.close,
+      zoomTitle: ui.zoom,
+      arrowPrevTitle: ui.prev,
+      arrowNextTitle: ui.next,
+      errorMsg: ui.error,
+    });
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp?.ui?.registerElement({
+        name: 'caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        onInit: (el, pswp) => {
+          el.className = 'pswp__caption';
+          pswp.on('change', () => {
+            const a = pswp.currSlide?.data.element as HTMLElement | undefined;
+            el.textContent = a?.dataset.caption ?? '';
+          });
+        },
+      });
+    });
+    lightbox.init();
+  });
+</script>
+
+<style is:global>
+  .pswp__caption {
+    position: absolute;
+    left: 50%;
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    max-width: min(90vw, 60ch);
+    padding: 0.5rem 0.85rem;
+    border-radius: 3px;
+    background: rgba(20, 25, 27, 0.7);
+    color: #f4f3ef;
+    font-family: var(--f-body);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+</style>

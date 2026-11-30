@@ -1,0 +1,391 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
+import Icon from '../components/ui/Icon.astro';
+import Gallery from '../components/cases/Gallery.astro';
+import { clinic } from '../data/clinic';
+import { useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import portrait from '../assets/placeholders/dentist-portrait.jpg';
+import reception from '../assets/placeholders/clinic-reception.jpg';
+import room from '../assets/placeholders/clinic-treatment-room.jpg';
+import shadeGuide from '../assets/placeholders/detail-shade-guide.jpg';
+import instruments from '../assets/placeholders/detail-instruments.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const copy = {
+  el: {
+    title: 'Το ιατρείο',
+    h1: 'Φροντίδα με χρόνο, σαφείς εξηγήσεις και ακρίβεια',
+    lead: 'Ένα μικρό ιατρείο, όπου η ίδια οδοντίατρος σας παρακολουθεί από την πρώτη εξέταση μέχρι την ολοκλήρωση της θεραπείας.',
+    description:
+      'Γνωρίστε την οδοντίατρο και το ιατρείο: σπουδές, εξειδίκευση, φιλοσοφία φροντίδας και χώροι.',
+    bio: [
+      'Εδώ θα μπει η παρουσίαση της οδοντιάτρου, γραμμένη από την ίδια σε πρώτο πρόσωπο. Δύο ή τρεις σύντομες παράγραφοι αρκούν.',
+      'Για παράδειγμα: πώς ξεκίνησε, τι την ενδιαφέρει περισσότερο στη δουλειά της και πώς θέλει να νιώθουν οι ασθενείς όταν φεύγουν από το ιατρείο.',
+    ],
+    qualTitle: 'Σπουδές και επαγγελματική πορεία',
+    quals: [
+      ['[Έτος]', 'Πτυχίο Οδοντιατρικής, [Πανεπιστήμιο]'],
+      ['[Έτος]', 'Μεταπτυχιακές σπουδές ή εξειδίκευση, [Ίδρυμα]'],
+      ['[Έτος]', 'Επαγγελματική εμπειρία, [Ιατρείο ή κλινική]'],
+      ['[Έτος]', 'Μέλος του [Οδοντιατρικού Συλλόγου]'],
+    ],
+    focusTitle: 'Αντικείμενα εστίασης',
+    focus: [
+      [
+        'veneers',
+        'Αισθητική οδοντιατρική',
+        'Όψεις, λεύκανση και αισθητικές αποκαταστάσεις με φυσικό αποτέλεσμα.',
+      ],
+      [
+        'dental-implants',
+        'Εμφυτεύματα',
+        'Αντικατάσταση δοντιών που λείπουν, με προσεκτικό σχεδιασμό.',
+      ],
+      [
+        'clear-aligners',
+        'Ορθοδοντική με νάρθηκες',
+        'Ευθυγράμμιση των δοντιών χωρίς σταθερά σιδεράκια.',
+      ],
+    ],
+    philTitle: 'Πώς σκεφτόμαστε',
+    phil: [
+      [
+        'Πρώτα η διάγνωση',
+        'Κάθε θεραπεία ξεκινά από μια πλήρη εξέταση και ένα σχέδιο που σας εξηγούμε με απλά λόγια.',
+      ],
+      [
+        'Όσο λιγότερη παρέμβαση γίνεται',
+        'Προτιμάμε τη λύση που διατηρεί όσο περισσότερο φυσικό δόντι γίνεται.',
+      ],
+      ['Ξεκάθαρο κόστος', 'Γνωρίζετε το κόστος και τη διάρκεια της θεραπείας πριν αποφασίσετε.'],
+    ],
+    spaceTitle: 'Ο χώρος',
+    spaceLead:
+      'Φωτεινός, ήσυχος και οργανωμένος, ώστε να νιώθετε άνετα από τη στιγμή που μπαίνετε.',
+    captions: ['Υποδοχή', 'Χώρος θεραπείας', 'Χρωματολόγιο για την επιλογή απόχρωσης', 'Εργαλεία'],
+    stdTitle: 'Υγιεινή και εξοπλισμός',
+    std: [
+      'Αποστείρωση εργαλείων σύμφωνα με τα ισχύοντα πρωτόκολλα',
+      'Ψηφιακές ακτινογραφίες',
+      'Ψηφιακή αποτύπωση (ενδοστοματικός σαρωτής)',
+      'Μεγεθυντικά συστήματα για ακριβέστερη εργασία',
+    ],
+    stdNote: 'Ενδεικτική λίστα. Θα συμπληρωθεί με τον πραγματικό εξοπλισμό του ιατρείου.',
+  },
+  en: {
+    title: 'About',
+    h1: 'Care with time, clear explanations and precision',
+    lead: 'A small clinic where the same dentist looks after you from the first examination to the end of your treatment.',
+    description:
+      'Meet the dentist and the clinic: training, areas of focus, philosophy of care and the space.',
+    bio: [
+      'This is where the dentist’s introduction will go, written by her in the first person. Two or three short paragraphs are enough.',
+      'For example: how she started, what she enjoys most about her work, and how she wants patients to feel when they leave the clinic.',
+    ],
+    qualTitle: 'Training and experience',
+    quals: [
+      ['[Year]', 'Degree in Dentistry, [University]'],
+      ['[Year]', 'Postgraduate studies or specialisation, [Institution]'],
+      ['[Year]', 'Professional experience, [Clinic]'],
+      ['[Year]', 'Member of the [Dental Association]'],
+    ],
+    focusTitle: 'Areas of focus',
+    focus: [
+      [
+        'veneers',
+        'Aesthetic dentistry',
+        'Veneers, whitening and aesthetic restorations with a natural look.',
+      ],
+      ['dental-implants', 'Implants', 'Replacing missing teeth, with careful planning.'],
+      ['clear-aligners', 'Orthodontics with aligners', 'Straightening teeth without fixed braces.'],
+    ],
+    philTitle: 'How we work',
+    phil: [
+      [
+        'Diagnosis first',
+        'Every treatment starts with a full examination and a plan we explain in plain words.',
+      ],
+      [
+        'As little intervention as possible',
+        'We prefer the option that keeps as much natural tooth as possible.',
+      ],
+      ['Clear costs', 'You know the cost and the length of treatment before you decide.'],
+    ],
+    spaceTitle: 'The space',
+    spaceLead: 'Bright, quiet and organised, so you feel at ease from the moment you arrive.',
+    captions: [
+      'Reception',
+      'Treatment room',
+      'Shade guide used to choose a tooth colour',
+      'Instruments',
+    ],
+    stdTitle: 'Hygiene and equipment',
+    std: [
+      'Instrument sterilisation following current protocols',
+      'Digital X-rays',
+      'Digital impressions (intraoral scanner)',
+      'Magnification for more precise work',
+    ],
+    stdNote: 'Example list. It will be replaced with the clinic’s actual equipment.',
+  },
+}[lang];
+const placeholderAlt = lang === 'el' ? ' (ενδεικτική εικόνα)' : ' (placeholder image)';
+const gallery = [
+  { src: reception, alt: copy.captions[0] + placeholderAlt, caption: copy.captions[0], wide: true },
+  { src: shadeGuide, alt: copy.captions[2] + placeholderAlt, caption: copy.captions[2] },
+  { src: instruments, alt: copy.captions[3] + placeholderAlt, caption: copy.captions[3] },
+  { src: room, alt: copy.captions[1] + placeholderAlt, caption: copy.captions[1], wide: true },
+];
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/about/">
+  <PageHeader
+    lang={lang}
+    eyebrow={copy.title}
+    title={copy.h1}
+    lead={copy.lead}
+    crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
+  />
+
+  <section class="container dentist" aria-labelledby="dentist-h">
+    <div class="dentist__media" data-reveal>
+      <Picture
+        src={portrait}
+        alt={clinic.dentist.name[lang] + placeholderAlt}
+        formats={['avif', 'webp']}
+        widths={[400, 700, 1000]}
+        sizes="(min-width: 900px) 38vw, 92vw"
+        loading="eager"
+      />
+    </div>
+    <div class="dentist__text">
+      <div class="dentist__name">
+        <h2 id="dentist-h">{clinic.dentist.name[lang]}</h2>
+        <p class="muted">{clinic.dentist.role[lang]}</p>
+      </div>
+      <div class="prose">
+        {copy.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <PlaceholderBadge lang={lang} />
+
+      <h3 class="dentist__h3">{copy.qualTitle}</h3>
+      <dl class="quals">
+        {
+          copy.quals.map(([year, text]) => (
+            <div>
+              <dt class="tabular">{year}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section band-surface" aria-labelledby="focus-h">
+    <div class="container">
+      <h2 id="focus-h" class="block-h">{copy.focusTitle}</h2>
+      <ul class="focus">
+        {
+          copy.focus.map(([id, title, text], i) => (
+            <li data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+              <a href={href(lang, `/treatments/${id}/`)}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Icon name="arrow" size={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="phil-h">
+    <div class="container phil">
+      <h2 id="phil-h">{copy.philTitle}</h2>
+      <dl class="phil__list">
+        {
+          copy.phil.map(([title, text]) => (
+            <div data-reveal>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section band-surface" aria-labelledby="space-h">
+    <div class="container">
+      <div class="space__head">
+        <h2 id="space-h">{copy.spaceTitle}</h2>
+        <p class="lede">{copy.spaceLead}</p>
+      </div>
+      <Gallery lang={lang} items={gallery} variant="editorial" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="std-h">
+    <div class="container phil">
+      <h2 id="std-h">{copy.stdTitle}</h2>
+      <div>
+        <ul class="std">
+          {copy.std.map((s) => <li>{s}</li>)}
+        </ul>
+        <p class="std__note muted">{copy.stdNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <CallBand lang={lang} secondary={{ href: href(lang, '/cases/'), label: t('nav.cases') }} />
+</BaseLayout>
+
+<style>
+  .dentist {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7) clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding-bottom: var(--section);
+  }
+  .dentist__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .dentist__media {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .dentist__text {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .dentist__name {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .dentist__text .prose {
+    font-size: var(--t-md);
+    line-height: 1.6;
+  }
+  .dentist__h3 {
+    margin-top: var(--space-5);
+  }
+  .quals {
+    width: 100%;
+    border-top: 1px solid var(--c-ink);
+  }
+  .quals > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .quals dt {
+    color: var(--c-muted);
+  }
+  @media (max-width: 799px) {
+    .dentist {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dentist__media {
+      position: static;
+      max-width: 420px;
+    }
+  }
+  .block-h {
+    margin-bottom: var(--space-7);
+  }
+  .focus {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+  .focus a {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-6);
+    background: var(--c-paper);
+    border-radius: var(--radius);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .focus p {
+    color: var(--c-muted);
+  }
+  .focus :global(svg) {
+    color: var(--c-accent);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .focus a:hover h3 {
+    color: var(--c-accent);
+  }
+  .focus a:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  .phil {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-6) var(--space-7);
+  }
+  .phil__list {
+    display: grid;
+    border-top: 1px solid var(--c-ink);
+  }
+  .phil__list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .phil__list dt {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    line-height: 1.15;
+  }
+  .phil__list dd {
+    color: var(--c-muted);
+  }
+  @media (max-width: 799px) {
+    .phil,
+    .phil__list > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .space__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+  .std {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--c-ink);
+  }
+  .std li {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .std__note {
+    margin-top: var(--space-4);
+    font-size: var(--t-sm);
+  }
+</style>

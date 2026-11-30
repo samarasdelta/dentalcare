@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samarasdelta.github.io/dentalcare/sitemap-index.xml

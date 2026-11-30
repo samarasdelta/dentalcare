@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../../i18n/utils';
+import { useT } from '../../i18n/ui';
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+const { lang, class: cls } = Astro.props;
+const t = useT(lang);
+---
+
+<span class:list={['ph-badge', cls]}>{t('placeholder.badge')}</span>
+
+<style>
+  .ph-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding: 0.4rem 0.55rem;
+    border-radius: 2px;
+    background: var(--c-note-bg);
+    color: var(--c-note-fg);
+  }
+  .ph-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/** Inline notice: placeholder warnings and medical disclaimers. */
+interface Props {
+  tone?: 'placeholder' | 'info';
+}
+const { tone = 'info' } = Astro.props;
+---
+
+<p class:list={['note', `note--${tone}`]} role="note"><slot /></p>
+
+<style>
+  .note {
+    max-width: var(--measure);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+  }
+  .note--placeholder {
+    background: var(--c-note-bg);
+    color: var(--c-note-fg);
+  }
+  .note--info {
+    padding: 0;
+    color: var(--c-muted);
+  }
+</style>

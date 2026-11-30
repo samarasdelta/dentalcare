@@ -1,0 +1,34 @@
+order: 3
+category: aesthetic
+featured: true
+placeholder: true
+title:
+  el: Όψεις πορσελάνης
+  en: Porcelain veneers
+summary:
+  el: Λεπτές κεραμικές όψεις που αλλάζουν το σχήμα, το χρώμα και τις αναλογίες των μπροστινών δοντιών.
+  en: Thin ceramic shells that change the shape, colour and proportions of the front teeth.
+whatItIs:
+  el: Κεραμικά φύλλα πάχους λίγων δεκάτων του χιλιοστού, που συγκολλούνται στη μπροστινή επιφάνεια των δοντιών.
+  en: Ceramic layers a fraction of a millimetre thick, bonded to the front surface of the teeth.
+whoFor:
+  el: Για όσους θέλουν να διορθώσουν σχήμα, φθορές, κενά ή επίμονες δυσχρωμίες. Η καταλληλότητα κρίνεται στην εξέταση.
+  en: People who want to correct shape, wear, gaps or stubborn discolouration. Suitability is assessed at the examination.
+steps:
+  el:
+    [
+      Σχεδιασμός χαμόγελου και δοκιμαστικό,
+      Ήπια προετοιμασία των δοντιών,
+      Αποτύπωση και κατασκευή στο εργαστήριο,
+      Συγκόλληση και τελικός έλεγχος,
+    ]
+  en:
+    [
+      Smile design and a trial,
+      Minimal preparation of the teeth,
+      Impressions and fabrication in the lab,
+      Bonding and final check,
+    ]
+aftercare:
+  el: Τις φροντίζετε όπως τα φυσικά δόντια, με τακτικούς ελέγχους. Αποφύγετε να δαγκώνετε σκληρά αντικείμενα.
+  en: Look after them like natural teeth, with regular check-ups. Avoid biting hard objects.

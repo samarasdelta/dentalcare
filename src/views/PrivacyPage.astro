@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Note from '../components/ui/Note.astro';
+import { clinic } from '../data/clinic';
+import { useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const copy = {
+  el: {
+    title: 'Πολιτική απορρήτου',
+    lead: 'Πώς χειρίζεται αυτός ο ιστότοπος τις πληροφορίες σας.',
+    description: 'Πολιτική απορρήτου του ιστότοπου του ιατρείου.',
+    draft:
+      'Προσχέδιο. Οι παρακάτω ενότητες περιγράφουν σωστά πώς λειτουργεί τεχνικά ο ιστότοπος, αλλά το πλήρες κείμενο πρέπει να ελεγχθεί και να συμπληρωθεί από το ιατρείο ή νομικό σύμβουλο.',
+    sections: [
+      [
+        'Ποιοι είμαστε',
+        `Υπεύθυνος επεξεργασίας είναι το ιατρείο ${clinic.name}, ${clinic.address.street.el}, ${clinic.address.postcode} ${clinic.address.city.el}. Επικοινωνία: ${clinic.email}.`,
+      ],
+      [
+        'Τι δεδομένα συλλέγει ο ιστότοπος',
+        'Ο ιστότοπος δεν έχει φόρμες, λογαριασμούς χρηστών ή σύστημα κρατήσεων και δεν ζητά προσωπικά στοιχεία. Για ραντεβού επικοινωνείτε τηλεφωνικά.',
+      ],
+      [
+        'Cookies και αναλυτικά στοιχεία',
+        'Ο ιστότοπος δεν χρησιμοποιεί cookies, εργαλεία στατιστικών ή διαφημιστικά εργαλεία. Οι γραμματοσειρές φιλοξενούνται στον ίδιο τον ιστότοπο, χωρίς κλήσεις σε τρίτους.',
+      ],
+      [
+        'Φιλοξενία',
+        'Ο ιστότοπος φιλοξενείται στην υπηρεσία GitHub Pages, η οποία ενδέχεται να καταγράφει τεχνικά δεδομένα πρόσβασης (όπως τη διεύθυνση IP) για λόγους ασφάλειας.',
+      ],
+      [
+        'Εξωτερικοί σύνδεσμοι',
+        'Ο σύνδεσμος «Οδηγίες» ανοίγει τους Χάρτες Google σε νέα καρτέλα. Από εκεί και πέρα ισχύει η πολιτική απορρήτου της Google.',
+      ],
+      [
+        'Φωτογραφίες ασθενών',
+        'Οι κλινικές φωτογραφίες δημοσιεύονται μόνο με τη γραπτή συγκατάθεση των ασθενών και χωρίς στοιχεία που επιτρέπουν την ταυτοποίησή τους, εκτός αν ο ασθενής συμφωνήσει διαφορετικά.',
+      ],
+      [
+        'Τα δικαιώματά σας',
+        '[Θα συμπληρωθεί: δικαιώματα πρόσβασης, διόρθωσης και διαγραφής, και πώς ασκούνται.]',
+      ],
+    ],
+  },
+  en: {
+    title: 'Privacy policy',
+    lead: 'How this website handles your information.',
+    description: 'Privacy policy for the clinic website.',
+    draft:
+      'Draft. The sections below accurately describe how the website works technically, but the full text must be reviewed and completed by the clinic or a legal adviser.',
+    sections: [
+      [
+        'Who we are',
+        `The data controller is ${clinic.name}, ${clinic.address.street.en}, ${clinic.address.postcode} ${clinic.address.city.en}. Contact: ${clinic.email}.`,
+      ],
+      [
+        'What data the website collects',
+        'The website has no forms, user accounts or booking system, and does not ask for personal details. Appointments are made by phone.',
+      ],
+      [
+        'Cookies and analytics',
+        'The website does not use cookies, analytics or advertising tools. Fonts are hosted on the website itself, with no requests to third parties.',
+      ],
+      [
+        'Hosting',
+        'The website is hosted on GitHub Pages, which may log technical access data (such as IP addresses) for security purposes.',
+      ],
+      [
+        'External links',
+        'The “Directions” link opens Google Maps in a new tab. From there, Google’s privacy policy applies.',
+      ],
+      [
+        'Patient photographs',
+        'Clinical photographs are published only with the patient’s written consent, and without details that could identify them unless the patient agrees otherwise.',
+      ],
+      [
+        'Your rights',
+        '[To be completed: rights of access, correction and deletion, and how to exercise them.]',
+      ],
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/privacy/">
+  <PageHeader
+    lang={lang}
+    title={copy.title}
+    lead={copy.lead}
+    crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
+  >
+    <Note tone="placeholder">{copy.draft}</Note>
+  </PageHeader>
+  <div class="container legal">
+    {
+      copy.sections.map(([h, p]) => (
+        <section>
+          <h2>{h}</h2>
+          <p>{p}</p>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .legal {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--section);
+  }
+  .legal section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-3) var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .legal h2 {
+    font-size: var(--t-lg);
+  }
+  .legal p {
+    max-width: var(--measure);
+  }
+  @media (max-width: 799px) {
+    .legal section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

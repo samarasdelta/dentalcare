@@ -1,0 +1,152 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { categoryNames, useT } from '../../i18n/ui';
+import { href, type Lang } from '../../i18n/utils';
+import PlaceholderBadge from '../ui/PlaceholderBadge.astro';
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+  treatmentTitle: string;
+  headingLevel?: 'h2' | 'h3';
+  /** load the image immediately (cards in the first visible row) */
+  eager?: boolean;
+}
+const { lang, entry, treatmentTitle, headingLevel = 'h3', eager = false } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const Heading = headingLevel;
+const sizes = '(min-width: 1240px) 380px, (min-width: 700px) 46vw, 92vw';
+---
+
+<article class="card" data-category={d.category} data-reveal>
+  <a class="card__link" href={href(lang, `/cases/${entry.id}/`)}>
+    <div class="card__media" style={`view-transition-name: case-${entry.id}`}>
+      <Picture
+        src={d.images.after}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[400, 760]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        class="card__img"
+      />
+      <Picture
+        src={d.images.before}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[400, 760]}
+        sizes={sizes}
+        class="card__img card__img--before"
+      />
+      <span class="card__state" aria-hidden="true">
+        <span class="card__state-after">{t('cases.after')}</span>
+        <span class="card__state-before">{t('cases.before')}</span>
+      </span>
+    </div>
+    <div class="card__body">
+      <p class="card__meta">
+        <span class="card__shade" aria-hidden="true"></span>
+        {categoryNames[lang][d.category]} · {treatmentTitle}
+      </p>
+      <Heading class="card__title">{d.title[lang]}</Heading>
+      {d.placeholder && <PlaceholderBadge lang={lang} />}
+    </div>
+  </a>
+</article>
+
+<style>
+  .card__link {
+    display: grid;
+    gap: var(--space-4);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .card__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #24292b;
+  }
+  .card__media :global(picture),
+  .card__media :global(.card__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card__media :global(.card__img) {
+    transition:
+      opacity 400ms var(--ease-out),
+      transform 900ms var(--ease-out);
+  }
+  .card__media :global(.card__img--before) {
+    opacity: 0;
+  }
+  .card__link:hover .card__media :global(.card__img),
+  .card__link:focus-visible .card__media :global(.card__img) {
+    transform: scale(1.025);
+  }
+  .card__link:hover .card__media :global(.card__img--before),
+  .card__link:focus-visible .card__media :global(.card__img--before) {
+    opacity: 1;
+  }
+  .card__state {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    padding: 0.35rem 0.55rem;
+    border-radius: 2px;
+    background: rgba(20, 25, 27, 0.72);
+    color: #f4f3ef;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .card__state > span {
+    grid-area: 1 / 1;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .card__state-before {
+    opacity: 0;
+  }
+  .card__link:hover .card__state-before,
+  .card__link:focus-visible .card__state-before {
+    opacity: 1;
+  }
+  .card__link:hover .card__state-after,
+  .card__link:focus-visible .card__state-after {
+    opacity: 0;
+  }
+  .card__body {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--t-sm);
+    color: var(--c-muted);
+  }
+  .card__shade {
+    width: 6px;
+    height: 14px;
+    border-radius: 2px 2px 5px 5px;
+    background: var(--c-accent);
+  }
+  .card__title {
+    font-size: var(--t-lg);
+    line-height: 1.15;
+    transition: color var(--dur-fast) ease;
+  }
+  .card__link:hover .card__title {
+    color: var(--c-accent);
+  }
+</style>

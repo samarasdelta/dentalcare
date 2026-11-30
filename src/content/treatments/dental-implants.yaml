@@ -1,0 +1,28 @@
+order: 5
+category: implants
+featured: true
+placeholder: true
+title:
+  el: Οδοντικά εμφυτεύματα
+  en: Dental implants
+summary:
+  el: Σταθερή αντικατάσταση δοντιών που λείπουν, με εμφύτευμα και κεραμική στεφάνη.
+  en: A fixed replacement for missing teeth, using an implant and a ceramic crown.
+whatItIs:
+  el: Το εμφύτευμα τοποθετείται στο οστό της γνάθου και λειτουργεί ως ρίζα. Μετά την επούλωση, στερεώνεται πάνω του η στεφάνη.
+  en: The implant is placed in the jawbone and acts as a root. Once it has healed, a crown is fixed on top.
+whoFor:
+  el: Για όσους έχουν χάσει ένα ή περισσότερα δόντια. Η ποσότητα και η ποιότητα του οστού ελέγχονται με απεικόνιση πριν από τη θεραπεία.
+  en: People missing one or more teeth. Bone volume and quality are checked with imaging before treatment.
+steps:
+  el:
+    [
+      Εξέταση και τρισδιάστατη απεικόνιση,
+      Τοποθέτηση του εμφυτεύματος,
+      Περίοδος επούλωσης,
+      Τοποθέτηση της στεφάνης,
+    ]
+  en: [Examination and 3D imaging, Placing the implant, Healing period, Fitting the crown]
+aftercare:
+  el: Η καλή στοματική υγιεινή και οι τακτικοί έλεγχοι είναι απαραίτητοι για τη μακροχρόνια σταθερότητα.
+  en: Good oral hygiene and regular check-ups are essential for long-term stability.

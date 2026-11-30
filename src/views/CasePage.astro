@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import Note from '../components/ui/Note.astro';
+import Icon from '../components/ui/Icon.astro';
+import CompareSlider from '../components/cases/CompareSlider.astro';
+import CaseFacts from '../components/cases/CaseFacts.astro';
+import ToothMap from '../components/cases/ToothMap.astro';
+import Gallery from '../components/cases/Gallery.astro';
+import { categoryNames, useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { getCases, getTreatmentIndex, type Case } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  entry: Case;
+}
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const tIndex = await getTreatmentIndex();
+const treatment = tIndex.get(d.treatment.id)!;
+const treatmentTitle = treatment.data.title[lang];
+const treatmentHref = href(lang, `/treatments/${treatment.id}/`);
+
+const all = await getCases();
+const i = all.findIndex((c) => c.id === entry.id);
+const prev = all[(i - 1 + all.length) % all.length];
+const next = all[(i + 1) % all.length];
+
+const galleryItems = [
+  { src: d.images.before, alt: d.alt.before[lang], caption: t('cases.before') },
+  { src: d.images.after, alt: d.alt.after[lang], caption: t('cases.after') },
+  ...d.images.gallery.map((g) => ({ src: g.src, alt: g.caption[lang], caption: g.caption[lang] })),
+];
+const casesLabel = t('nav.cases');
+---
+
+<BaseLayout
+  lang={lang}
+  title={d.title[lang]}
+  description={`${d.summary[lang]} ${categoryNames[lang][d.category]} · ${treatmentTitle}.`}
+  route={`/cases/${entry.id}/`}
+>
+  <PageHeader
+    lang={lang}
+    eyebrow={`${categoryNames[lang][d.category]} · ${treatmentTitle}`}
+    title={d.title[lang]}
+    lead={d.summary[lang]}
+    crumbs={[
+      { label: t('nav.home'), href: href(lang, '/') },
+      { label: casesLabel, href: href(lang, '/cases/') },
+      { label: d.title[lang] },
+    ]}
+  >
+    {d.placeholder && <Note tone="placeholder">{t('placeholder.case')}</Note>}
+  </PageHeader>
+
+  <div class="container case">
+    <CompareSlider
+      id={`case-${entry.id}`}
+      lang={lang}
+      before={d.images.before}
+      after={d.images.after}
+      alt={{ before: d.alt.before[lang], after: d.alt.after[lang] }}
+      transitionName={`case-${entry.id}`}
+      eager
+    />
+
+    <div class="case__body">
+      <div class="case__story">
+        <section data-reveal>
+          <h2>{t('cases.concern')}</h2>
+          <p>{d.concern[lang]}</p>
+        </section>
+        <section data-reveal>
+          <h2>{t('cases.plan')}</h2>
+          <p>{d.plan[lang]}</p>
+        </section>
+        <section data-reveal>
+          <h2>{t('cases.result')}</h2>
+          <p>{d.result[lang]}</p>
+        </section>
+      </div>
+      <aside class="case__aside" aria-label={t('cases.facts')}>
+        <p class="eyebrow">{t('cases.facts')}</p>
+        <CaseFacts
+          lang={lang}
+          entry={entry}
+          treatmentTitle={treatmentTitle}
+          treatmentHref={treatmentHref}
+        />
+        <ToothMap lang={lang} teeth={d.teeth} />
+      </aside>
+    </div>
+
+    <section class="case__gallery" aria-labelledby="gallery-h">
+      <h2 id="gallery-h" class="case__gh">{t('cases.gallery')}</h2>
+      <Gallery lang={lang} items={galleryItems} />
+      <Note>{t('cases.disclaimer')}</Note>
+    </section>
+
+    <nav class="case__pager" aria-label={casesLabel}>
+      <a href={href(lang, `/cases/${prev.id}/`)} rel="prev">
+        <span class="eyebrow"><Icon name="arrow-left" size={16} /> {t('cases.prev')}</span>
+        <span class="case__pt">{prev.data.title[lang]}</span>
+      </a>
+      <a href={href(lang, `/cases/${next.id}/`)} rel="next" class="case__next">
+        <span class="eyebrow">{t('cases.next')} <Icon name="arrow" size={16} /></span>
+        <span class="case__pt">{next.data.title[lang]}</span>
+      </a>
+    </nav>
+  </div>
+
+  <CallBand
+    lang={lang}
+    title={t('cases.similar')}
+    text={t('cases.similarText')}
+    secondary={{ href: treatmentHref, label: t('cases.aboutTreatment') }}
+  />
+</BaseLayout>
+
+<style>
+  .case {
+    display: grid;
+    gap: var(--section);
+    padding-bottom: var(--section);
+  }
+  .case__body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--space-7) clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .case__story {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .case__story section {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+  .case__story h2 {
+    font-size: var(--t-lg);
+  }
+  .case__story p {
+    font-size: var(--t-md);
+    line-height: 1.6;
+  }
+  .case__aside {
+    display: grid;
+    gap: var(--space-5);
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .case__gallery {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .case__gh {
+    font-size: var(--t-xl);
+  }
+  .case__pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    border-top: 1px solid var(--c-ink);
+  }
+  .case__pager a {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .case__pager .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .case__next {
+    text-align: right;
+    justify-items: end;
+  }
+  .case__pt {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    line-height: 1.15;
+    transition: color var(--dur-fast) ease;
+  }
+  .case__pager a:hover .case__pt {
+    color: var(--c-accent);
+  }
+  @media (max-width: 899px) {
+    .case__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .case__aside {
+      position: static;
+    }
+  }
+  @media (max-width: 599px) {
+    .case__pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .case__next {
+      text-align: left;
+      justify-items: start;
+      border-top: 1px solid var(--c-line);
+    }
+  }
+</style>

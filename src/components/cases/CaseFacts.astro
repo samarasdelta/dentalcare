@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useT } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+  treatmentTitle: string;
+  treatmentHref: string;
+}
+const { lang, entry, treatmentTitle, treatmentHref } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+---
+
+<dl class="facts">
+  <div>
+    <dt>{t('cases.treatment')}</dt>
+    <dd><a href={treatmentHref}>{treatmentTitle}</a></dd>
+  </div>
+  {
+    d.visits && (
+      <div>
+        <dt>{t('cases.visits')}</dt>
+        <dd class="tabular">{d.visits}</dd>
+      </div>
+    )
+  }
+  {
+    d.duration && (
+      <div>
+        <dt>{t('cases.duration')}</dt>
+        <dd>{d.duration[lang]}</dd>
+      </div>
+    )
+  }
+  {
+    d.shade && (
+      <div>
+        <dt>{t('cases.shade')}</dt>
+        <dd class="tabular">
+          {d.shade.before} <span aria-hidden="true">→</span>
+          <span class="visually-hidden">{lang === 'el' ? 'σε' : 'to'}</span> {d.shade.after}
+        </dd>
+      </div>
+    )
+  }
+  <div>
+    <dt>{t('cases.teeth')}</dt>
+    <dd class="tabular">{d.teeth.join(', ')} <span class="muted">(FDI)</span></dd>
+  </div>
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    border-top: 1px solid var(--c-ink);
+  }
+  .facts > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-4);
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.95rem;
+  }
+  .facts dt {
+    color: var(--c-muted);
+  }
+  .facts dd {
+    min-width: 0;
+  }
+</style>

@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import Note from '../components/ui/Note.astro';
+import CaseCard from '../components/cases/CaseCard.astro';
+import { categories } from '../content.config';
+import { categoryNames, useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { getCases, getTreatmentIndex } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const cases = await getCases();
+const tIndex = await getTreatmentIndex();
+const present = categories.filter((c) => cases.some((x) => x.data.category === c));
+const copy = {
+  el: {
+    title: 'Κλινικά περιστατικά',
+    lead: 'Επιλεγμένες θεραπείες από το ιατρείο, με φωτογραφίες πριν και μετά, το σχέδιο θεραπείας και τα δόντια που αντιμετωπίστηκαν.',
+    description:
+      'Κλινικά περιστατικά με φωτογραφίες πριν και μετά: όψεις, λεύκανση, εμφυτεύματα, ορθοδοντική και αποκαταστάσεις.',
+  },
+  en: {
+    title: 'Clinical cases',
+    lead: 'Selected treatments from the clinic, with before and after photographs, the treatment plan and the teeth treated.',
+    description:
+      'Clinical cases with before and after photographs: veneers, whitening, implants, orthodontics and restorations.',
+  },
+}[lang];
+const countText = (n: number) => (n === 1 ? t('cases.count.one') : t('cases.count.many', { n }));
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/cases/">
+  <PageHeader
+    lang={lang}
+    title={copy.title}
+    lead={copy.lead}
+    crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
+  />
+
+  <section
+    class="container cases"
+    data-case-filter
+    data-one={t('cases.count.one')}
+    data-many={t('cases.count.many', { n: '{n}' })}
+  >
+    <div class="filter">
+      <div class="filter__chips" role="group" aria-label={t('cases.filterLabel')}>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true"
+          >{t('cases.all')}</button
+        >
+        {
+          present.map((c) => (
+            <button type="button" class="chip" data-filter={c} aria-pressed="false">
+              {categoryNames[lang][c]}
+            </button>
+          ))
+        }
+      </div>
+      <p class="filter__count tabular" aria-live="polite" data-count>{countText(cases.length)}</p>
+    </div>
+
+    <div class="grid">
+      {
+        cases.map((c, i) => (
+          <CaseCard
+            lang={lang}
+            entry={c}
+            treatmentTitle={tIndex.get(c.data.treatment.id)?.data.title[lang] ?? ''}
+            headingLevel="h2"
+            eager={i < 3}
+          />
+        ))
+      }
+    </div>
+
+    <Note>{t('cases.disclaimer')}</Note>
+  </section>
+
+  <CallBand lang={lang} title={t('cases.similar')} text={t('cases.similarText')} />
+</BaseLayout>
+
+<style>
+  .cases {
+    display: grid;
+    gap: var(--space-7);
+    padding-bottom: var(--section);
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .filter__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem 0.5rem 0.8rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: transparent;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) ease,
+      background-color var(--dur-fast) ease;
+  }
+  /* shade-tab marker */
+  .chip::before {
+    content: '';
+    width: 6px;
+    height: 14px;
+    border-radius: 2px 2px 5px 5px;
+    background: var(--c-line-strong);
+    transition: background-color var(--dur-fast) ease;
+  }
+  .chip:hover {
+    border-color: var(--c-ink);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--c-ink);
+    background: var(--c-paper);
+  }
+  .chip[aria-pressed='true']::before {
+    background: var(--c-accent);
+  }
+  .filter__count {
+    font-size: var(--t-sm);
+    color: var(--c-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .grid :global(.card.is-filtered) {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-case-filter]').forEach((root) => {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const valid = new Set(chips.map((c) => c.dataset.filter));
+
+    const apply = (filter: string, push = true) => {
+      if (!valid.has(filter)) filter = 'all';
+      let n = 0;
+      for (const card of cards) {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-filtered', !show);
+        if (show) {
+          n++;
+          card.classList.add('is-in');
+        }
+      }
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+      count.textContent =
+        n === 1 ? root.dataset.one! : root.dataset.many!.replace('{n}', String(n));
+      if (push) {
+        const url = new URL(location.href);
+        if (filter === 'all') url.searchParams.delete('c');
+        else url.searchParams.set('c', filter);
+        history.replaceState(null, '', url);
+      }
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', () => apply(chip.dataset.filter!)));
+    const initial = new URL(location.href).searchParams.get('c');
+    if (initial) apply(initial, false);
+  });
+</script>

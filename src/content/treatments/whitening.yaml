@@ -1,0 +1,34 @@
+order: 2
+category: aesthetic
+featured: true
+placeholder: true
+title:
+  el: Λεύκανση
+  en: Teeth whitening
+summary:
+  el: Λεύκανση υπό την παρακολούθηση της οδοντιάτρου, για φωτεινότερο και φυσικό χρώμα.
+  en: Whitening supervised by the dentist, for a brighter, natural shade.
+whatItIs:
+  el: Εφαρμογή λευκαντικού παράγοντα στο ιατρείο ή στο σπίτι με εξατομικευμένους νάρθηκες.
+  en: A whitening gel applied in the clinic, or at home with custom-made trays.
+whoFor:
+  el: Για υγιή δόντια με δυσχρωμίες. Οι σφραγίσεις και οι στεφάνες δεν λευκαίνονται, γι' αυτό προηγείται εξέταση.
+  en: Healthy teeth with discolouration. Fillings and crowns do not whiten, so an examination comes first.
+steps:
+  el:
+    [
+      Εξέταση και καταγραφή του αρχικού χρώματος,
+      Καθαρισμός,
+      Λεύκανση στο ιατρείο ή στο σπίτι,
+      Έλεγχος του αποτελέσματος,
+    ]
+  en:
+    [
+      Examination and recording the starting shade,
+      Cleaning,
+      Whitening in the clinic or at home,
+      Review of the result,
+    ]
+aftercare:
+  el: Για λίγες μέρες αποφύγετε τον καφέ, το κόκκινο κρασί και το κάπνισμα. Τυχόν ευαισθησία είναι συνήθως παροδική.
+  en: For a few days, avoid coffee, red wine and smoking. Any sensitivity is usually temporary.

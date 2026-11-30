@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallBand from '../components/ui/CallBand.astro';
+import Note from '../components/ui/Note.astro';
+import Icon from '../components/ui/Icon.astro';
+import { categories } from '../content.config';
+import { categoryNames, useT } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { getCases, getTreatments } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const treatments = await getTreatments();
+const cases = await getCases();
+const groups = categories
+  .map((c) => ({ id: c, items: treatments.filter((x) => x.data.category === c) }))
+  .filter((g) => g.items.length > 0);
+const caseCount = (id: string) => cases.filter((c) => c.data.treatment.id === id).length;
+const copy = {
+  el: {
+    title: 'Θεραπείες',
+    lead: 'Από τον τακτικό έλεγχο έως τα εμφυτεύματα. Σε κάθε θεραπεία θα βρείτε τι περιλαμβάνει, για ποιον είναι κατάλληλη και πώς γίνεται.',
+    description:
+      'Οδοντιατρικές θεραπείες: πρόληψη, αισθητική, αποκατάσταση, εμφυτεύματα και ορθοδοντική. Τι περιλαμβάνει κάθε θεραπεία και πώς γίνεται.',
+    jump: 'Μετάβαση σε κατηγορία',
+  },
+  en: {
+    title: 'Treatments',
+    lead: 'From routine check-ups to implants. For each treatment you will find what it involves, who it suits and how it works.',
+    description:
+      'Dental treatments: prevention, aesthetic, restorative, implants and orthodontics. What each treatment involves and how it works.',
+    jump: 'Jump to a category',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/treatments/">
+  <PageHeader
+    lang={lang}
+    title={copy.title}
+    lead={copy.lead}
+    crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
+  >
+    <nav class="jump" aria-label={copy.jump}>
+      {groups.map((g) => <a href={`#${g.id}`}>{categoryNames[lang][g.id]}</a>)}
+    </nav>
+  </PageHeader>
+
+  <div class="container groups">
+    {
+      groups.map((g) => (
+        <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <div class="group__head">
+            <h2 id={`${g.id}-h`}>{categoryNames[lang][g.id]}</h2>
+          </div>
+          <ul class="group__list">
+            {g.items.map((tr) => {
+              const n = caseCount(tr.id);
+              return (
+                <li data-reveal>
+                  <a class="row" href={href(lang, `/treatments/${tr.id}/`)}>
+                    <h3>{tr.data.title[lang]}</h3>
+                    <p>{tr.data.summary[lang]}</p>
+                    <span class="row__meta">
+                      {n > 0 && (
+                        <span class="tabular">
+                          {n === 1 ? t('cases.count.one') : t('cases.count.many', { n })}
+                        </span>
+                      )}
+                      <Icon name="arrow" size={20} class="row__arrow" />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+    <Note>{t('tr.disclaimer')}</Note>
+  </div>
+
+  <CallBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem 0.5rem 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    color: var(--c-ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .jump a::before {
+    content: '';
+    width: 6px;
+    height: 14px;
+    border-radius: 2px 2px 5px 5px;
+    background: var(--shade-a3);
+  }
+  .jump a:hover {
+    border-color: var(--c-ink);
+  }
+  .groups {
+    display: grid;
+    gap: var(--space-8);
+    padding-bottom: var(--section);
+  }
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-5) var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-ink);
+  }
+  .group__head h2 {
+    font-size: var(--t-xl);
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title meta' 'text meta';
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .group__list li:first-child .row {
+    padding-top: 0;
+  }
+  .row h3 {
+    grid-area: title;
+    transition: color var(--dur-fast) ease;
+  }
+  .row p {
+    grid-area: text;
+    color: var(--c-muted);
+    max-width: 56ch;
+  }
+  .row__meta {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--t-sm);
+    color: var(--c-muted);
+    white-space: nowrap;
+  }
+  .row :global(.row__arrow) {
+    color: var(--c-accent);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .row:hover h3 {
+    color: var(--c-accent);
+  }
+  .row:hover :global(.row__arrow) {
+    transform: translateX(4px);
+  }
+  @media (max-width: 799px) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .group__head h2 {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'text' 'meta';
+    }
+  }
+</style>

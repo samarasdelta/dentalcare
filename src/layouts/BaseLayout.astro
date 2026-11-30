@@ -1,0 +1,113 @@
+---
+import '@fontsource-variable/commissioner';
+import '@fontsource/noto-serif-display/300.css';
+import '@fontsource/noto-serif-display/300-italic.css';
+import '@fontsource/noto-serif-display/400.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import SEO from '../components/layout/SEO.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import { clinic } from '../data/clinic';
+import { useT } from '../i18n/ui';
+import { htmlLang, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Page title without the site name. */
+  title: string;
+  description: string;
+  /** Language-neutral route, e.g. '/cases/whitening/'. Used for hreflang and the language switch. */
+  route: string;
+  image?: string;
+  jsonLd?: object[];
+}
+const { lang, title, description, route, image, jsonLd } = Astro.props;
+const t = useT(lang);
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <SEO
+      lang={lang}
+      title={title}
+      description={description}
+      route={route}
+      image={image}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('a11y.skip')}</a>
+    {
+      clinic.placeholder && (
+        <aside class="ph-notice" aria-label={t('placeholder.badge')}>
+          <p class="container">{t('placeholder.notice')}</p>
+        </aside>
+      )
+    }
+    <Header lang={lang} route={route} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} route={route} />
+    <MobileBar lang={lang} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    border-radius: var(--radius);
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  .ph-notice {
+    background: var(--c-note-bg);
+    color: var(--c-note-fg);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding-block: 0.55rem;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>
+
+<script>
+  // Scroll reveal. Elements are visible by default; only JS-enabled, motion-tolerant
+  // browsers hide them until they enter the viewport.
+  const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>

@@ -1,0 +1,129 @@
+---
+import { clinic } from '../../data/clinic';
+import { useT } from '../../i18n/ui';
+import { href, type Lang } from '../../i18n/utils';
+import HoursTable from '../ui/HoursTable.astro';
+interface Props {
+  lang: Lang;
+  route: string;
+}
+const { lang, route } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === 'el' ? 'en' : 'el';
+const year = new Date().getFullYear();
+const links = [
+  { route: '/', label: t('nav.home') },
+  { route: '/about/', label: t('nav.about') },
+  { route: '/treatments/', label: t('nav.treatments') },
+  { route: '/cases/', label: t('nav.cases') },
+  { route: '/your-visit/', label: t('nav.visit') },
+  { route: '/contact/', label: t('nav.contact') },
+];
+---
+
+<footer class="footer band-dark">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">{clinic.name}</p>
+      <address>
+        {clinic.address.street[lang]}<br />
+        {clinic.address.postcode}
+        {clinic.address.city[lang]}
+      </address>
+      <p class="footer__contact">
+        <a href={clinic.phone.href} class="tabular">{clinic.phone.display}</a><br />
+        <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow">{t('hours.title')}</p>
+      <HoursTable lang={lang} tone="dark" />
+    </div>
+    <nav aria-label={t('footer.explore')}>
+      <p class="eyebrow">{t('footer.explore')}</p>
+      <ul class="footer__links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={href(lang, l.route)}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {year} {clinic.name}. {t('footer.rights')}</p>
+    <p class="footer__meta">
+      <a href={href(lang, '/privacy/')}>{t('nav.privacy')}</a>
+      <a href={href(other, route)} hreflang={other} lang={other}>{t('lang.switchTo')}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: var(--space-7);
+  }
+  .footer__grid > * {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  .footer__name {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    line-height: 1;
+  }
+  address {
+    font-style: normal;
+    color: var(--c-on-dark-muted);
+  }
+  .footer__contact a {
+    text-decoration: none;
+  }
+  .footer__contact a:hover,
+  .footer__links a:hover,
+  .footer__meta a:hover {
+    text-decoration: underline;
+  }
+  .footer__links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .footer__links a {
+    text-decoration: none;
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-dark-line);
+    font-size: var(--t-sm);
+    color: var(--c-on-dark-muted);
+  }
+  .footer__meta {
+    display: flex;
+    gap: var(--space-5);
+  }
+  @media (max-width: 860px) {
+    .footer__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 1080px) {
+    .footer {
+      padding-bottom: calc(var(--space-6) + var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+</style>
