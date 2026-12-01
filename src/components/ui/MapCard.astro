@@ -3,47 +3,43 @@ import { clinic, mapsUrl } from '../../data/clinic';
 import { useT } from '../../i18n/ui';
 import type { Lang } from '../../i18n/utils';
 import Icon from './Icon.astro';
+import areaMap from '../../assets/map/clinic-area.svg?raw';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useT(lang);
 /*
- * A privacy-friendly map: a static drawing that links out to Google Maps,
- * so no third-party map or cookies load on the page. Once the real address
- * is known, this can be replaced with a static map image of the location.
+ * A privacy-friendly map: the real streets around the clinic, drawn once from
+ * OpenStreetMap data (src/assets/map/clinic-area.svg) and styled with the
+ * site's colours. No third-party map, script or cookie loads on the page;
+ * the card links out to Google Maps for directions.
  */
 ---
 
-<a class="map" href={mapsUrl()} target="_blank" rel="noopener">
-  <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="600" height="360" fill="var(--c-surface)"></rect>
-    <g stroke="var(--c-paper)" stroke-linecap="round">
-      <path d="M-20 250 L620 170" stroke-width="22"></path>
-      <path d="M180 -20 L250 380" stroke-width="16"></path>
-      <path d="M-20 80 L620 120" stroke-width="10"></path>
-      <path d="M430 -20 L400 380" stroke-width="10"></path>
-      <path d="M40 -20 L90 380" stroke-width="6"></path>
-      <path d="M-20 330 L620 300" stroke-width="6"></path>
-    </g>
-    <rect x="270" y="20" width="120" height="70" rx="4" fill="var(--c-accent-tint)"></rect>
-    <g transform="translate(316 196)">
-      <circle r="34" fill="var(--c-accent)" opacity="0.14"></circle>
-      <circle r="10" fill="var(--c-accent)"></circle>
-      <circle r="4" fill="var(--c-paper)"></circle>
-    </g>
-  </svg>
-  <span class="map__label">
-    <Icon name="pin" size={18} />
-    <span>
-      <strong>{clinic.address.street[lang]}, {clinic.address.city[lang]}</strong>
-      <span class="map__cta"
-        >{t('cta.openMaps')} <span class="visually-hidden">{t('a11y.newTab')}</span></span
-      >
+<div class="map-wrap">
+  <a class="map" href={mapsUrl()} target="_blank" rel="noopener">
+    <Fragment set:html={areaMap} />
+    <span class="map__here" aria-hidden="true"
+      >{lang === 'el' ? 'Κουσκούρα 8' : '8 Kouskoura St'}</span
+    >
+    <span class="map__label">
+      <Icon name="pin" size={18} />
+      <span>
+        <strong>{clinic.address.street[lang]}, {clinic.address.city[lang]}</strong>
+        <span class="map__cta"
+          >{t('cta.openMaps')} <span class="visually-hidden">{t('a11y.newTab')}</span></span
+        >
+      </span>
+      <Icon name="external" size={16} class="map__ext" />
     </span>
-    <Icon name="external" size={16} class="map__ext" />
-  </span>
-</a>
+  </a>
+  <p class="map__credit">
+    © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+      >OpenStreetMap</a
+    >{lang === 'el' ? ' συντελεστές' : ' contributors'}
+  </p>
+</div>
 
 <style>
   .map {
@@ -56,6 +52,86 @@ const t = useT(lang);
     color: var(--c-ink);
     text-decoration: none;
     border: 1px solid var(--c-line);
+  }
+  .map-wrap {
+    position: relative;
+  }
+  @media (max-width: 600px) {
+    .map {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+  .map__here {
+    position: absolute;
+    left: calc(50% + 16px);
+    top: calc(50% - 46px);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(28, 35, 38, 0.12);
+    pointer-events: none;
+  }
+  .map__credit {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    margin: 0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    background: rgba(244, 243, 239, 0.85);
+    color: var(--c-muted);
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+  .map__credit a {
+    color: inherit;
+  }
+  .map :global(.bg) {
+    fill: var(--c-surface);
+  }
+  .map :global(.r) {
+    fill: none;
+    stroke: var(--c-paper);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .map :global(.r--minor) {
+    stroke-width: 9;
+  }
+  .map :global(.r--ped) {
+    stroke-width: 9;
+    stroke: #f8f6f1;
+  }
+  .map :global(.r--mid) {
+    stroke-width: 13;
+  }
+  .map :global(.r--major) {
+    stroke-width: 19;
+    stroke: #fbfaf7;
+  }
+  .map :global(.l) {
+    font-family: var(--f-body);
+    font-size: 15px;
+    fill: var(--c-muted);
+    letter-spacing: 0.02em;
+  }
+  .map :global(.l--here) {
+    fill: var(--c-ink);
+    font-weight: 600;
+  }
+  .map :global(.pin__halo) {
+    fill: var(--c-accent);
+    opacity: 0.14;
+  }
+  .map :global(.pin__body) {
+    fill: var(--c-accent);
+  }
+  .map :global(.pin__dot) {
+    fill: var(--c-paper);
   }
   .map svg {
     width: 100%;

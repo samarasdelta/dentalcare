@@ -69,6 +69,13 @@ update the sitemap URL in `public/robots.txt`, and add the domain under Settings
 The build validates every field (`src/content.config.ts`), so a typo fails loudly instead of
 producing a broken page.
 
+### Map
+
+`src/assets/map/clinic-area.svg` is a drawing of the real streets around Κουσκούρα 8, made once
+from OpenStreetMap data (© OpenStreetMap contributors, ODbL) and coloured by the site's CSS. No map
+service loads on the page; the card links to Google Maps for directions. If the clinic moves, the
+map needs to be regenerated for the new address.
+
 ## Structure
 
 ```
