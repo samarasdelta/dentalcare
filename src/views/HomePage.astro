@@ -433,7 +433,7 @@ const copy = {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-7) clamp(2rem, 5vw, 5rem);
-    align-items: end;
+    align-items: start;
     padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--section);
   }
   .hero__text {
@@ -445,6 +445,10 @@ const copy = {
     font-size: var(--t-3xl);
     line-height: 1.02;
     letter-spacing: -0.02em;
+  }
+  /* Greek words are longer; a slightly smaller size keeps the headline on three lines like the English one */
+  :global(html[lang='el']) .hero h1 {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
   }
   .hero h1 em {
     font-style: italic;
