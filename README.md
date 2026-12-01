@@ -6,9 +6,9 @@ reviews and contact details. Greek (default) and English.
 
 **Live (preview):** https://samarasdelta.github.io/dentalcare/
 
-> **Preview.** Name, address, phone, training and services come from the clinic's own website
-> and directory listings. Photos, clinical cases, opening hours and reviews are still
-> placeholders. A notice is shown on every page and search engines are asked not to index the
+> **Preview.** Name, logo, address, phone, opening hours, training, services, the reception
+> photo and three Google reviews are real. The photos of the dentist and treatment room and the
+> clinical cases are still placeholders. A notice is shown on every page and search engines are asked not to index the
 > site until `placeholder` is set to `false` in `src/data/clinic.ts`.
 
 ## Stack

@@ -36,7 +36,7 @@ const el = {
   'hours.byAppointment': 'Οι επισκέψεις γίνονται κατόπιν ραντεβού.',
 
   'placeholder.notice':
-    'Δοκιμαστική έκδοση. Οι φωτογραφίες, τα περιστατικά και το ωράριο είναι ενδεικτικά και θα αντικατασταθούν.',
+    'Δοκιμαστική έκδοση. Ορισμένες φωτογραφίες και τα κλινικά περιστατικά είναι ενδεικτικά και θα αντικατασταθούν.',
   'placeholder.badge': 'Ενδεικτικό',
   'placeholder.case':
     'Ενδεικτικό περιστατικό. Οι εικόνες είναι εικονογραφήσεις και τα στοιχεία είναι παραδείγματα, όχι πραγματικός ασθενής.',
@@ -129,7 +129,7 @@ const en: Record<Key, string> = {
   'hours.byAppointment': 'Visits are by appointment.',
 
   'placeholder.notice':
-    'Preview version. Photos, cases and opening hours are placeholders and will be replaced.',
+    'Preview version. Some photos and the clinical cases are placeholders and will be replaced.',
   'placeholder.badge': 'Placeholder',
   'placeholder.case':
     'Example case. The images are illustrations and the details are examples, not a real patient.',

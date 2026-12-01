@@ -1,6 +1,6 @@
-order: 1
+order: 6
 category: aesthetic
-featured: true
+featured: false
 placeholder: true
 title:
   el: Λεύκανση
@@ -12,7 +12,7 @@ whatItIs:
   el: Εφαρμογή λευκαντικού παράγοντα στα δόντια υπό την παρακολούθηση της οδοντιάτρου. Η λεύκανση μπορεί να κάνει το χρώμα των δοντιών έως και 6–8 αποχρώσεις πιο ανοιχτό από το αρχικό.
   en: A whitening agent applied to the teeth under the dentist's supervision. Whitening can make teeth up to 6–8 shades lighter than their original colour.
 whoFor:
-  el: Για υγιή δόντια με δυσχρωμίες. Δεν γίνεται σε άτομα κάτω των 16 ετών, σε εγκύους και σε γυναίκες που θηλάζουν. Οι σφραγίσεις και οι θήκες δεν λευκαίνονται, γι' αυτό προηγείται εξέταση.
+  el: Για υγιή δόντια με δυσχρωμίες. Δεν γίνεται σε άτομα κάτω των 16 ετών, σε εγκύους και σε γυναίκες που θηλάζουν. Οι εμφράξεις και οι στεφάνες δεν λευκαίνονται, γι' αυτό προηγείται εξέταση.
   en: Healthy teeth with discolouration. It is not done for people under 16, or during pregnancy or breastfeeding. Fillings and crowns do not whiten, so an examination comes first.
 steps:
   el: [Εξέταση και καταγραφή του αρχικού χρώματος, Καθαρισμός, Λεύκανση, Έλεγχος του αποτελέσματος]

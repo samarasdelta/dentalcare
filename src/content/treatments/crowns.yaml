@@ -1,24 +1,24 @@
-order: 4
+order: 3
 category: restorative
 featured: true
 placeholder: true
 title:
-  el: Θήκες (στεφάνες)
+  el: Στεφάνες
   en: Crowns
 summary:
-  el: Στεφάνες μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου.
-  en: Metal-ceramic, all-ceramic and zirconia crowns.
+  el: Μεταλλοκεραμικές / Ολοκεραμικές / Ζιρκονίου.
+  en: Metal-ceramic / All-ceramic / Zirconia.
 whatItIs:
-  el: Η θήκη καλύπτει ολόκληρο το δόντι για να το προστατεύσει και να αποκαταστήσει το σχήμα του. Το υλικό, μεταλλοκεραμικό, ολοκεραμικό ή ζιρκονίου, επιλέγεται ανάλογα με τη θέση του δοντιού και το αισθητικό αποτέλεσμα που θέλουμε.
+  el: Η στεφάνη καλύπτει ολόκληρο το δόντι για να το προστατεύσει και να αποκαταστήσει το σχήμα του. Το υλικό, μεταλλοκεραμικό, ολοκεραμικό ή ζιρκονίου, επιλέγεται ανάλογα με τη θέση του δοντιού και το αισθητικό αποτέλεσμα που θέλουμε.
   en: A crown covers the whole tooth to protect it and restore its shape. The material, metal-ceramic, all-ceramic or zirconia, is chosen according to the tooth's position and the aesthetic result we want.
 whoFor:
-  el: Για δόντια με μεγάλες σφραγίσεις, ρωγμές, έντονη φθορά ή μετά από απονεύρωση.
+  el: Για δόντια με μεγάλες εμφράξεις, ρωγμές, έντονη φθορά ή μετά από απονεύρωση.
   en: Teeth with large fillings, cracks or heavy wear, or after root canal treatment.
 steps:
   el:
     [
       Εξέταση και σχέδιο θεραπείας,
-      Προετοιμασία του δοντιού και προσωρινή θήκη,
+      Προετοιμασία του δοντιού και προσωρινή στεφάνη,
       Κατασκευή στο εργαστήριο,
       Συγκόλληση,
     ]

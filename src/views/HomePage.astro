@@ -14,7 +14,7 @@ import { href, type Lang } from '../i18n/utils';
 import { getCases, getTreatmentIndex, getTreatments } from '../lib/content';
 import { dentistSchema } from '../lib/schema';
 import { reviews, reviewSummary } from '../data/reviews';
-import heroImg from '../assets/placeholders/dentist-at-work.jpg';
+import heroImg from '../assets/clinic/reception.jpg';
 import portrait from '../assets/placeholders/dentist-portrait.jpg';
 
 interface Props {
@@ -23,7 +23,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 
-const treatments = (await getTreatments()).filter((x) => x.data.featured).slice(0, 6);
+const treatments = (await getTreatments()).filter((x) => x.data.featured);
 const tIndex = await getTreatmentIndex();
 const featured = (await getCases()).filter((c) => c.data.featured);
 const [lead, ...more] = featured;
@@ -33,9 +33,9 @@ const copy = {
   el: {
     metaTitle: 'Αισθητική Οδοντιατρική Θεσσαλονίκη',
     description:
-      'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος. Αισθητική οδοντιατρική στη Θεσσαλονίκη: λεύκανση, όψεις ρητίνης και πορσελάνης, θήκες, σφραγίσματα. Κουσκούρα 8, τηλ. 2310 23 38 23.',
-    eyebrow: `Αισθητική οδοντιατρική · ${clinic.address.city.el}`,
-    h1: ['Προσεκτική οδοντιατρική, με ', 'φυσικό', ' αποτέλεσμα.'],
+      'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος. Αισθητική οδοντιατρική στη Θεσσαλονίκη: λεύκανση, όψεις ρητίνης και πορσελάνης, στεφάνες, εμφράξεις. Κουσκούρα 8, τηλ. 2310 23 38 23.',
+    eyebrow: `Χειρουργός οδοντίατρος · ${clinic.address.city.el}`,
+    h1: ['Αισθητική οδοντιατρική, με ', 'φυσικό', ' αποτέλεσμα.'],
     lead: 'Αισθητική και επανορθωτική οδοντιατρική στη Θεσσαλονίκη, με έμφαση τόσο στην υγεία του στόματος όσο και στο αισθητικό αποτέλεσμα.',
     seeCases: 'Δείτε περιστατικά',
     address: 'Διεύθυνση',
@@ -44,7 +44,7 @@ const copy = {
     bio: 'Απόφοιτος της Οδοντιατρικής Σχολής του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης (1996), με μεταπτυχιακή εκπαίδευση στην ακίνητη προσθετική. Συνεργάζεται με εξειδικευμένους συναδέλφους και οδοντοτεχνικά εργαστήρια, ώστε κάθε θεραπεία να γίνεται από τον κατάλληλο ειδικό.',
     aboutLink: 'Γνωρίστε το ιατρείο',
     trEyebrow: 'Θεραπείες',
-    trTitle: 'Από την πρόληψη μέχρι την αποκατάσταση του χαμόγελου',
+    trTitle: 'Στοματική υγεία και όμορφο χαμόγελο για όλους',
     trAll: 'Όλες οι θεραπείες',
     csEyebrow: 'Κλινικά περιστατικά',
     csTitle: 'Η δουλειά μας, πριν και μετά',
@@ -70,6 +70,8 @@ const copy = {
     tsAll: 'Όλες οι κριτικές στο Google',
     tsOn: 'στο Google',
     tsReviews: 'κριτικές',
+    tsTranslated: 'μετάφραση Google από τα ελληνικά',
+    tsReadMore: 'Συνέχεια στο Google',
     vsEyebrow: 'Επισκεφθείτε μας',
     vsTitle: 'Το ραντεβού σας κλείνει με ένα τηλεφώνημα',
   },
@@ -77,8 +79,8 @@ const copy = {
     metaTitle: 'Aesthetic Dentistry Thessaloniki',
     description:
       'Gelly Tagari, dental surgeon. Aesthetic dentistry in Thessaloniki: whitening, resin and porcelain veneers, crowns, fillings. 8 Kouskoura Street, tel. +30 2310 23 38 23.',
-    eyebrow: `Aesthetic dentistry · ${clinic.address.city.en}`,
-    h1: ['Careful dentistry, with ', 'natural', ' results.'],
+    eyebrow: `Dental surgeon · ${clinic.address.city.en}`,
+    h1: ['Aesthetic dentistry, with ', 'natural', ' results.'],
     lead: 'Aesthetic and restorative dentistry in Thessaloniki, with equal care for the health of your mouth and the look of your smile.',
     seeCases: 'See clinical cases',
     address: 'Address',
@@ -87,7 +89,7 @@ const copy = {
     bio: 'A graduate of the School of Dentistry at the Aristotle University of Thessaloniki (1996), with postgraduate training in fixed prosthodontics. The practice works with experienced specialists and dental laboratories, so each treatment is carried out by the right expert.',
     aboutLink: 'About the clinic',
     trEyebrow: 'Treatments',
-    trTitle: 'From prevention to a restored smile',
+    trTitle: 'Oral health and a beautiful smile for everyone',
     trAll: 'All treatments',
     csEyebrow: 'Clinical cases',
     csTitle: 'Our work, before and after',
@@ -113,6 +115,8 @@ const copy = {
     tsAll: 'All reviews on Google',
     tsOn: 'on Google',
     tsReviews: 'reviews',
+    tsTranslated: 'translated from Greek by Google',
+    tsReadMore: 'Read the full review on Google',
     vsEyebrow: 'Visit us',
     vsTitle: 'Booking takes one phone call',
   },
@@ -164,18 +168,18 @@ const copy = {
       <Picture
         src={heroImg}
         alt={lang === 'el'
-          ? 'Η οδοντίατρος κατά τη διάρκεια θεραπείας (ενδεικτική εικόνα)'
-          : 'The dentist during a treatment (placeholder image)'}
+          ? 'Η υποδοχή του ιατρείου: λευκός καμπυλωτός πάγκος, κυματιστοί τοίχοι με κρυφό φωτισμό και λαδί υφασμάτινος καναπές'
+          : 'The clinic reception: a curved white desk, wave-shaped walls with hidden lighting and an olive fabric bench'}
         formats={['avif', 'webp']}
-        widths={[480, 720, 1000, 1400]}
+        widths={[480, 720, 1000, 1200]}
         sizes="(min-width: 1240px) 520px, (min-width: 900px) 42vw, 92vw"
         loading="eager"
         fetchpriority="high"
         class="hero__img"
       />
       <figcaption>
-        <span>{clinic.dentist.name[lang]}</span>
-        <span class="muted">{clinic.dentist.role[lang]}</span>
+        <span>{lang === 'el' ? 'Η υποδοχή του ιατρείου' : 'The clinic reception'}</span>
+        <span class="muted">{clinic.address.street[lang]}</span>
       </figcaption>
     </figure>
   </section>
@@ -342,13 +346,30 @@ const copy = {
                     {'★'.repeat(rv.rating)}
                     <span class="stars__off">{'★'.repeat(5 - rv.rating)}</span>
                   </span>
-                  <blockquote lang={rv.lang}>
-                    <p>{rv.text}</p>
+                  <blockquote lang={rv.lang} cite={clinic.googleProfile}>
+                    <p>
+                      {rv.text}
+                      {rv.truncated && '…'}
+                    </p>
                   </blockquote>
                   <p class="quotes__by">
                     <span>{rv.author}</span>
-                    <span class="muted">{rv.date} · Google</span>
+                    <span class="muted">
+                      Google
+                      {rv.translatedFrom && ` · ${copy.tsTranslated}`}
+                    </span>
                   </p>
+                  {rv.truncated && (
+                    <a
+                      class="quotes__more-link"
+                      href={clinic.googleProfile}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {copy.tsReadMore}
+                      <span class="visually-hidden"> {t('a11y.newTab')}</span>
+                    </a>
+                  )}
                 </li>
               ))
             : [1, 2, 3].map((n) => (
@@ -549,7 +570,7 @@ const copy = {
   /* treatments list */
   .tlist {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 0 var(--space-6);
   }
   .tlist__item {
@@ -703,6 +724,9 @@ const copy = {
   .quotes__card blockquote p {
     font-size: var(--t-md);
     line-height: 1.55;
+  }
+  .quotes__more-link {
+    font-size: var(--t-sm);
   }
   .quotes__by {
     display: grid;

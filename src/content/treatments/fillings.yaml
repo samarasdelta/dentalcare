@@ -1,18 +1,18 @@
-order: 5
+order: 4
 category: restorative
 featured: true
 placeholder: true
 title:
-  el: Σφραγίσματα
+  el: Εμφράξεις
   en: Fillings
 summary:
-  el: Αποκατάσταση τερηδόνας και φθορών με σύνθετες ρητίνες υψηλής ποιότητας, στο χρώμα του δοντιού.
-  en: Treating decay and wear with high-quality, tooth-coloured composite resins.
+  el: Χρησιμοποιούμε σύνθετες ρητίνες υψηλής ποιότητας.
+  en: We use high-quality composite resins.
 whatItIs:
-  el: Αφαιρείται η τερηδόνα και το δόντι αποκαθίσταται με σύνθετη ρητίνη στο χρώμα του, ώστε το σφράγισμα να μη φαίνεται.
+  el: Αφαιρείται η τερηδόνα και το δόντι αποκαθίσταται με σύνθετη ρητίνη στο χρώμα του, ώστε η έμφραξη να μη φαίνεται.
   en: The decay is removed and the tooth is restored with tooth-coloured composite resin, so the filling blends in.
 whoFor:
-  el: Για δόντια με τερηδόνα, μικρά σπασίματα ή παλιά σφραγίσματα που χρειάζονται αντικατάσταση.
+  el: Για δόντια με τερηδόνα, μικρά σπασίματα ή παλιές εμφράξεις που χρειάζονται αντικατάσταση.
   en: Teeth with decay, small fractures, or old fillings that need replacing.
 steps:
   el:

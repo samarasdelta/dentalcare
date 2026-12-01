@@ -9,10 +9,8 @@ import { clinic } from '../data/clinic';
 import { useT } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
 import portrait from '../assets/placeholders/dentist-portrait.jpg';
-import reception from '../assets/placeholders/clinic-reception.jpg';
+import reception from '../assets/clinic/reception.jpg';
 import room from '../assets/placeholders/clinic-treatment-room.jpg';
-import shadeGuide from '../assets/placeholders/detail-shade-guide.jpg';
-import instruments from '../assets/placeholders/detail-instruments.jpg';
 
 interface Props {
   lang: Lang;
@@ -28,7 +26,7 @@ const copy = {
       'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος στη Θεσσαλονίκη: σπουδές, αντικείμενα εστίασης, συνεργάτες ειδικοί και το ιατρείο.',
     bio: [
       'Η Γκέλλυ Τάγαρη αποφοίτησε από την Οδοντιατρική Σχολή του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης το 1996 και ολοκλήρωσε μεταπτυχιακή εκπαίδευση στην ακίνητη προσθετική.',
-      'Στο ιατρείο γίνονται λευκάνσεις, όψεις ρητίνης και πορσελάνης, θήκες μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου, σφραγίσματα και καθαρισμοί.',
+      'Στο ιατρείο γίνονται λευκάνσεις, όψεις ρητίνης και πορσελάνης, στεφάνες μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου, εμφράξεις και καθαρισμοί.',
     ],
     qualTitle: 'Σπουδές',
     quals: [
@@ -47,7 +45,7 @@ const copy = {
         'Όψεις πορσελάνης',
         'Λεπτά κελύφη πορσελάνης στην πρόσθια επιφάνεια των δοντιών.',
       ],
-      ['crowns', 'Θήκες', 'Μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου.'],
+      ['crowns', 'Στεφάνες', 'Μεταλλοκεραμικές, ολοκεραμικές και ζιρκονίου.'],
     ],
     philTitle: 'Πώς δουλεύουμε',
     phil: [
@@ -61,12 +59,14 @@ const copy = {
       ],
       [
         'Αξιόπιστα οδοντοτεχνικά εργαστήρια',
-        'Οι όψεις πορσελάνης και οι θήκες κατασκευάζονται σε συνεργασία με καλά εξοπλισμένα οδοντοτεχνικά εργαστήρια.',
+        'Οι όψεις πορσελάνης και οι στεφάνες κατασκευάζονται σε συνεργασία με καλά εξοπλισμένα οδοντοτεχνικά εργαστήρια.',
       ],
     ],
     spaceTitle: 'Ο χώρος',
     spaceLead: 'Κουσκούρα 8, 1ος όροφος, Θεσσαλονίκη.',
-    captions: ['Υποδοχή', 'Χώρος θεραπείας', 'Χρωματολόγιο για την επιλογή απόχρωσης', 'Εργαλεία'],
+    captions: ['Η υποδοχή', 'Χώρος θεραπείας'],
+    receptionAlt:
+      'Η υποδοχή του ιατρείου: λευκός καμπυλωτός πάγκος, κυματιστοί τοίχοι με κρυφό φωτισμό και λαδί υφασμάτινος καναπές',
     stdTitle: 'Συνεργάτες ειδικοί',
     std: [
       'Ενδοδοντία (απονευρώσεις)',
@@ -120,12 +120,9 @@ const copy = {
     ],
     spaceTitle: 'The space',
     spaceLead: '8 Kouskoura Street, 1st floor, Thessaloniki.',
-    captions: [
-      'Reception',
-      'Treatment room',
-      'Shade guide used to choose a tooth colour',
-      'Instruments',
-    ],
+    captions: ['Reception', 'Treatment room'],
+    receptionAlt:
+      'The clinic reception: a curved white desk, wave-shaped walls with hidden lighting and an olive fabric bench',
     stdTitle: 'Partner specialists',
     std: [
       'Endodontics (root canal treatment)',
@@ -140,9 +137,7 @@ const copy = {
 }[lang];
 const placeholderAlt = lang === 'el' ? ' (ενδεικτική εικόνα)' : ' (placeholder image)';
 const gallery = [
-  { src: reception, alt: copy.captions[0] + placeholderAlt, caption: copy.captions[0], wide: true },
-  { src: shadeGuide, alt: copy.captions[2] + placeholderAlt, caption: copy.captions[2] },
-  { src: instruments, alt: copy.captions[3] + placeholderAlt, caption: copy.captions[3] },
+  { src: reception, alt: copy.receptionAlt, caption: copy.captions[0] },
   { src: room, alt: copy.captions[1] + placeholderAlt, caption: copy.captions[1], wide: true },
 ];
 ---

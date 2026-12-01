@@ -1,13 +1,13 @@
-order: 6
+order: 5
 category: prevention
 featured: true
 placeholder: true
 title:
-  el: Έλεγχος και καθαρισμός
-  en: Check-up and cleaning
+  el: Καθαρισμός
+  en: Cleaning
 summary:
-  el: Τακτική εξέταση και επαγγελματικός καθαρισμός, ώστε τα προβλήματα να εντοπίζονται νωρίς.
-  en: A regular examination and professional clean, so problems are found early.
+  el: Χρησιμοποιώντας σύγχρονα εργαλεία και μεθόδους.
+  en: Using modern instruments and methods.
 whatItIs:
   el: Κλινική εξέταση των δοντιών και των ούλων, ακτινογραφίες όταν χρειάζονται, και αφαίρεση πέτρας και χρωστικών.
   en: A clinical examination of teeth and gums, X-rays when needed, and removal of tartar and stains.

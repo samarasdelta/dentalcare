@@ -4,8 +4,8 @@
  *
  * Sources (Nov 2026): the clinic's own website gellytagari.gr ("Το ιατρείο"
  * page, via search-engine copies) and directory listings.
- * STILL TO CONFIRM WITH THE CLINIC: opening hours (taken from a directory
- * listing), email (not found), photos and clinical cases.
+ * STILL TO CONFIRM WITH THE CLINIC: email (not found), photos of the dentist
+ * and treatment room, and clinical cases.
  * Once confirmed, set `placeholder: false` (this removes the site-wide
  * notice and the `noindex` tag so search engines can list the site).
  */
@@ -40,14 +40,13 @@ export const clinic = {
   googleProfile: 'https://share.google/WLZtsTvHJjIHWUMnt',
 
   /**
-   * Opening hours. `days` use schema.org two-letter codes (Mo…Su).
-   * Rows render in this order; a day with no row is shown as closed.
-   * TO CONFIRM: a directory lists 09:00–17:00; the days are an assumption.
+   * Opening hours, by appointment. `days` use schema.org two-letter codes (Mo…Su).
+   * A day with no row is shown as closed.
    */
-  hours: [{ days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], slots: [['09:00', '17:00']] }] as {
-    days: Day[];
-    slots: [string, string][];
-  }[],
+  hours: [
+    { days: ['Mo', 'Th'], slots: [['10:00', '18:00']] },
+    { days: ['Tu', 'We', 'Fr'], slots: [['13:00', '21:00']] },
+  ] as { days: Day[]; slots: [string, string][] }[],
 
   social: {
     instagram: '',
