@@ -1,10 +1,8 @@
 ---
 import { clinic } from '../../data/clinic';
 import { useT } from '../../i18n/ui';
-import { href, type Lang } from '../../i18n/utils';
-import { Image } from 'astro:assets';
+import { asset, href, type Lang } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
-import logo from '../../assets/brand/logo-gelly.png';
 interface Props {
   lang: Lang;
   route: string;
@@ -29,14 +27,7 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
       href={href(lang, '/')}
       aria-label={`${clinic.fullName[lang]}, ${t('nav.home')}`}
     >
-      <Image
-        src={logo}
-        alt=""
-        width={140}
-        densities={[1, 1.8]}
-        loading="eager"
-        class="brand__logo"
-      />
+      <img src={asset('brand/logo-gelly.svg')} alt="" width="128" height="65" class="brand__logo" />
     </a>
 
     <nav class="header__nav" aria-label={t('nav.main')}>
@@ -89,7 +80,7 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
       href={href(lang, '/')}
       aria-label={`${clinic.fullName[lang]}, ${t('nav.home')}`}
     >
-      <Image src={logo} alt="" width={140} densities={[1, 1.8]} class="brand__logo" />
+      <img src={asset('brand/logo-gelly.svg')} alt="" width="128" height="65" class="brand__logo" />
     </a>
     <button class="menu__close" type="button" data-menu-close>
       <Icon name="close" size={22} />
@@ -163,14 +154,14 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
     text-decoration: none;
     flex-shrink: 0;
   }
-  .brand :global(.brand__logo) {
+  .brand__logo {
     display: block;
-    width: 140px;
+    width: 128px;
     height: auto;
   }
   @media (max-width: 600px) {
-    .brand :global(.brand__logo) {
-      width: 120px;
+    .brand__logo {
+      width: 112px;
     }
   }
   .header__nav {
