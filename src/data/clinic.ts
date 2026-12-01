@@ -24,7 +24,7 @@ export const clinic = {
     role: { el: 'Χειρουργός οδοντίατρος', en: 'Dental surgeon' },
   },
 
-  phone: { display: '2310 23 38 23', href: 'tel:+302310233823' },
+  phone: { display: '2310 233 823', href: 'tel:+302310233823' },
   /** Leave empty to hide email everywhere. */
   email: '',
 
