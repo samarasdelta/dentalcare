@@ -7,7 +7,6 @@ import Icon from '../components/ui/Icon.astro';
 import MapCard from '../components/ui/MapCard.astro';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import CompareSlider from '../components/cases/CompareSlider.astro';
-import CaseCard from '../components/cases/CaseCard.astro';
 import { clinic, mapsUrl } from '../data/clinic';
 import { categoryNames, useT } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
@@ -26,7 +25,7 @@ const t = useT(lang);
 const treatments = (await getTreatments()).filter((x) => x.data.featured);
 const tIndex = await getTreatmentIndex();
 const featured = (await getCases()).filter((c) => c.data.featured);
-const [lead, ...more] = featured;
+const [lead] = featured;
 const leadTreatment = lead ? tIndex.get(lead.data.treatment.id) : undefined;
 
 const copy = {
@@ -276,17 +275,6 @@ const copy = {
               </div>
             </div>
           </div>
-          {more.length > 0 && (
-            <div class="cases__more">
-              {more.slice(0, 2).map((c) => (
-                <CaseCard
-                  lang={lang}
-                  entry={c}
-                  treatmentTitle={tIndex.get(c.data.treatment.id)?.data.title[lang] ?? ''}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </section>
     )
@@ -648,19 +636,8 @@ const copy = {
   .cases__info p:not(.eyebrow) {
     color: var(--c-muted);
   }
-  .cases__more {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-7) var(--space-6);
-    margin-top: var(--space-8);
-  }
   @media (max-width: 899px) {
     .cases__lead {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 639px) {
-    .cases__more {
       grid-template-columns: minmax(0, 1fr);
     }
   }

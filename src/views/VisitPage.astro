@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import CallBand from '../components/ui/CallBand.astro';
 import Button from '../components/ui/Button.astro';
-import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import { clinic } from '../data/clinic';
 import { useT } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
@@ -16,9 +15,8 @@ const t = useT(lang);
 const copy = {
   el: {
     title: 'Η επίσκεψή σας',
-    lead: 'Τι να περιμένετε στο πρώτο ραντεβού, πώς λειτουργούν οι πληρωμές και τι να κάνετε αν έχετε έκτακτο πρόβλημα.',
-    description:
-      'Πληροφορίες για την πρώτη επίσκεψη, τις πληρωμές, τα έκτακτα περιστατικά και συχνές ερωτήσεις.',
+    lead: 'Τι να περιμένετε στο πρώτο ραντεβού και τι να κάνετε αν έχετε έκτακτο πρόβλημα.',
+    description: 'Πληροφορίες για την πρώτη επίσκεψη, τα έκτακτα περιστατικά και συχνές ερωτήσεις.',
     nav: 'Ενότητες',
     first: 'Το πρώτο ραντεβού',
     firstText:
@@ -30,9 +28,6 @@ const copy = {
       'Πρόσφατες οδοντιατρικές ακτινογραφίες, αν έχετε',
       'Στοιχεία ασφάλισης, αν έχετε ιδιωτική ασφάλιση',
     ],
-    fees: 'Κόστος και πληρωμή',
-    feesText:
-      'Πριν από κάθε θεραπεία λαμβάνετε γραπτό σχέδιο με το κόστος. Εδώ θα αναφερθούν οι τρόποι πληρωμής που δέχεται το ιατρείο και οι ασφαλιστικοί φορείς ή εταιρείες με τις οποίες συνεργάζεται.',
     emergency: 'Έκτακτα περιστατικά',
     emergencyText:
       'Αν έχετε έντονο πόνο, πρήξιμο ή τραυματισμό σε δόντι, καλέστε μας το συντομότερο. Θα προσπαθήσουμε να σας εξετάσουμε την ίδια μέρα.',
@@ -64,9 +59,9 @@ const copy = {
   },
   en: {
     title: 'Your visit',
-    lead: 'What to expect at your first appointment, how payment works, and what to do if you have a dental emergency.',
+    lead: 'What to expect at your first appointment, and what to do if you have a dental emergency.',
     description:
-      'Information about your first visit, payment, dental emergencies and frequently asked questions.',
+      'Information about your first visit, dental emergencies and frequently asked questions.',
     nav: 'Sections',
     first: 'Your first appointment',
     firstText:
@@ -78,9 +73,6 @@ const copy = {
       'Recent dental X-rays, if you have them',
       'Insurance details, if you have private insurance',
     ],
-    fees: 'Fees and payment',
-    feesText:
-      'Before any treatment you receive a written plan with the cost. This section will list the payment methods the clinic accepts and the insurers it works with.',
     emergency: 'Dental emergencies',
     emergencyText:
       'If you have severe pain, swelling or an injured tooth, call us as soon as possible. We will try to see you the same day.',
@@ -113,7 +105,6 @@ const copy = {
 }[lang];
 const sections = [
   { id: 'first-visit', label: copy.first },
-  { id: 'fees', label: copy.fees },
   { id: 'emergencies', label: copy.emergency },
   { id: 'faq', label: copy.faq },
 ];
@@ -150,18 +141,12 @@ const sections = [
         </ul>
       </section>
 
-      <section id="fees" aria-labelledby="fees-h">
-        <h2 id="fees-h">{copy.fees}</h2>
-        <p class="lede">{copy.feesText}</p>
-        <PlaceholderBadge lang={lang} />
-      </section>
-
       <section id="emergencies" aria-labelledby="em-h" class="em">
         <h2 id="em-h">{copy.emergency}</h2>
         <p class="lede">{copy.emergencyText}</p>
         <div>
           <Button href={clinic.phone.href} icon="phone"
-            >{t('cta.call')} <span class="tabular">{clinic.phone.display}</span></Button
+            >{t('cta.call')}{' '}<span class="tabular">{clinic.phone.display}</span></Button
           >
         </div>
         <p class="muted">{copy.emergencyNote}</p>
