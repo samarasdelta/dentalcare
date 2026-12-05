@@ -104,6 +104,27 @@ const ui =
       grid-column: 1 / -1;
     }
   }
+  /* Side-by-side photos of different shapes share one height, so their tops,
+     bottoms and captions line up; each photo fills its frame (cropped, not stretched). */
+  @media (min-width: 761px) {
+    .gallery--editorial {
+      align-items: stretch;
+    }
+    .gallery--editorial .gallery__item {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .gallery--editorial .gallery__item a {
+      height: 100%;
+    }
+    .gallery--editorial .gallery__item :global(picture) {
+      display: block;
+      height: 100%;
+    }
+    .gallery--editorial .gallery__item :global(img) {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
   .gallery__item {
     display: grid;
     gap: var(--space-2);
