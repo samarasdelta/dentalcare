@@ -11,6 +11,11 @@ interface Props {
 }
 const { lang, title, description, route, image, jsonLd = [] } = Astro.props;
 const site = Astro.site!;
+if (description.length < 70 || description.length > 160) {
+  console.warn(
+    `[seo] ${lang} ${route}: meta description is ${description.length} characters (aim for 70–160)`,
+  );
+}
 const fullTitle = title === clinic.name[lang] ? title : `${title} · ${clinic.name[lang]}`;
 const canonical = new URL(href(lang, route), site).href;
 const alternates = langs.map((l) => ({ lang: l, url: new URL(href(l, route), site).href }));
@@ -35,7 +40,9 @@ const ogImage = new URL(image ?? asset('og-default.png'), site).href;
 
 <meta name="theme-color" content="#f4f3ef" />
 <meta name="format-detection" content="telephone=no" />
+<link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
 <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 <link rel="sitemap" href={asset('sitemap-index.xml')} />
 
 {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

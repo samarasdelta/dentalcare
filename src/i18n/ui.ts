@@ -35,12 +35,6 @@ const el = {
   'hours.closed': 'Κλειστά',
   'hours.byAppointment': 'Οι επισκέψεις γίνονται κατόπιν ραντεβού.',
 
-  'placeholder.notice':
-    'Δοκιμαστική έκδοση. Ορισμένες φωτογραφίες είναι ενδεικτικές και θα αντικατασταθούν.',
-  'placeholder.badge': 'Ενδεικτικό',
-  'placeholder.case':
-    'Ενδεικτικό περιστατικό. Οι εικόνες είναι εικονογραφήσεις και τα στοιχεία είναι παραδείγματα, όχι πραγματικός ασθενής.',
-
   'cases.filterLabel': 'Φιλτράρισμα ανά κατηγορία',
   'cases.all': 'Όλα',
   'cases.count.one': '1 περιστατικό',
@@ -127,11 +121,6 @@ const en: Record<Key, string> = {
   'hours.title': 'Opening hours',
   'hours.closed': 'Closed',
   'hours.byAppointment': 'Visits are by appointment.',
-
-  'placeholder.notice': 'Preview version. Some photos are placeholders and will be replaced.',
-  'placeholder.badge': 'Placeholder',
-  'placeholder.case':
-    'Example case. The images are illustrations and the details are examples, not a real patient.',
 
   'cases.filterLabel': 'Filter by category',
   'cases.all': 'All',

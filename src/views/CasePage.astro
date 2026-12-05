@@ -53,9 +53,7 @@ const casesLabel = t('nav.cases');
       { label: casesLabel, href: href(lang, '/cases/') },
       { label: d.title[lang] },
     ]}
-  >
-    {d.placeholder && <Note tone="placeholder">{t('placeholder.case')}</Note>}
-  </PageHeader>
+  />
 
   <div class="container case">
     <CompareSlider

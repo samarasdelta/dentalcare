@@ -22,12 +22,14 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
 
 <header class="site-header" data-header>
   <div class="container header__inner">
-    <a
-      class="brand"
-      href={href(lang, '/')}
-      aria-label={`${clinic.fullName[lang]}, ${t('nav.home')}`}
-    >
-      <img src={asset('brand/logo-gelly.svg')} alt="" width="128" height="65" class="brand__logo" />
+    <a class="brand" href={href(lang, '/')}>
+      <img
+        src={asset('brand/logo-gelly.svg')}
+        alt={`${clinic.fullName[lang]} – ${t('nav.home')}`}
+        width="218"
+        height="110"
+        class="brand__logo"
+      />
     </a>
 
     <nav class="header__nav" aria-label={t('nav.main')}>
@@ -75,12 +77,14 @@ const isCurrent = (r: string) => route === r || route.startsWith(r);
 
 <dialog id="site-menu" class="menu" aria-label={t('a11y.menu')}>
   <div class="menu__top container">
-    <a
-      class="brand"
-      href={href(lang, '/')}
-      aria-label={`${clinic.fullName[lang]}, ${t('nav.home')}`}
-    >
-      <img src={asset('brand/logo-gelly.svg')} alt="" width="128" height="65" class="brand__logo" />
+    <a class="brand" href={href(lang, '/')}>
+      <img
+        src={asset('brand/logo-gelly.svg')}
+        alt={`${clinic.fullName[lang]} – ${t('nav.home')}`}
+        width="218"
+        height="110"
+        class="brand__logo"
+      />
     </a>
     <button class="menu__close" type="button" data-menu-close>
       <Icon name="close" size={22} />

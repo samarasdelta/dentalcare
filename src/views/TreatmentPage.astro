@@ -5,7 +5,6 @@ import CallBand from '../components/ui/CallBand.astro';
 import Note from '../components/ui/Note.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
-import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import CaseCard from '../components/cases/CaseCard.astro';
 import { clinic } from '../data/clinic';
 import { categoryNames, useT } from '../i18n/ui';
@@ -24,12 +23,20 @@ const others = (await getTreatments()).filter((x) => x.id !== entry.id);
 const sameCategory = others.filter((x) => x.data.category === d.category);
 const more = (sameCategory.length ? sameCategory : others).slice(0, 4);
 const label = t('nav.treatments');
+// Search description: treatment, summary and clinic, kept within 160 characters.
+const place = lang === 'el' ? 'στη Θεσσαλονίκη' : 'in Thessaloniki';
+const clinicTail =
+  lang === 'el'
+    ? 'Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος, Κουσκούρα 8.'
+    : 'Gelly Tagari, dental surgeon, 8 Kouskoura Street.';
+const base = `${d.title[lang]} ${place}. ${d.summary[lang]}`;
+const description = `${base} ${clinicTail}`.length <= 160 ? `${base} ${clinicTail}` : base;
 ---
 
 <BaseLayout
   lang={lang}
   title={d.title[lang]}
-  description={d.summary[lang]}
+  description={description}
   route={`/treatments/${entry.id}/`}
 >
   <PageHeader
@@ -44,7 +51,6 @@ const label = t('nav.treatments');
     ]}
   >
     {d.partner && <Note>{d.partner[lang]}</Note>}
-    {d.placeholder && <PlaceholderBadge lang={lang} />}
   </PageHeader>
 
   <div class="container tr">

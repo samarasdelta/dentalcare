@@ -18,7 +18,7 @@ const t = useT(lang);
 ---
 
 <div class="map-wrap">
-  <a class="map" href={mapsUrl()} target="_blank" rel="noopener">
+  <a aria-describedby="new-tab-note" class="map" href={mapsUrl()} target="_blank" rel="noopener">
     <Fragment set:html={areaMap} />
     <span class="map__here" aria-hidden="true"
       >{lang === 'el' ? 'Κουσκούρα 8' : '8 Kouskoura St'}</span
@@ -27,16 +27,17 @@ const t = useT(lang);
       <Icon name="pin" size={18} />
       <span>
         <strong>{clinic.address.street[lang]}, {clinic.address.city[lang]}</strong>
-        <span class="map__cta"
-          >{t('cta.openMaps')} <span class="visually-hidden">{t('a11y.newTab')}</span></span
-        >
+        <span class="map__cta">{t('cta.openMaps')}</span>
       </span>
       <Icon name="external" size={16} class="map__ext" />
     </span>
   </a>
   <p class="map__credit">
-    © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
-      >OpenStreetMap</a
+    © <a
+      aria-describedby="new-tab-note"
+      href="https://www.openstreetmap.org/copyright"
+      target="_blank"
+      rel="noopener">OpenStreetMap</a
     >{lang === 'el' ? ' συντελεστές' : ' contributors'}
   </p>
 </div>

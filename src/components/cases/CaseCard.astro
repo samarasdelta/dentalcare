@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import { categoryNames, useT } from '../../i18n/ui';
 import { href, type Lang } from '../../i18n/utils';
-import PlaceholderBadge from '../ui/PlaceholderBadge.astro';
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'cases'>;
@@ -24,18 +23,18 @@ const sizes = '(min-width: 1240px) 380px, (min-width: 700px) 46vw, 92vw';
     <div class="card__media" style={`view-transition-name: case-${entry.id}`}>
       <Picture
         src={d.images.after}
-        alt=""
+        alt={d.alt.after[lang]}
         formats={['avif', 'webp']}
-        widths={[400, 760]}
+        widths={[360, 480, 600, 760]}
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
         class="card__img"
       />
       <Picture
         src={d.images.before}
-        alt=""
+        alt={d.alt.before[lang]}
         formats={['avif', 'webp']}
-        widths={[400, 760]}
+        widths={[360, 480, 600, 760]}
         sizes={sizes}
         class="card__img card__img--before"
       />
@@ -50,7 +49,6 @@ const sizes = '(min-width: 1240px) 380px, (min-width: 700px) 46vw, 92vw';
         {categoryNames[lang][d.category]} · {treatmentTitle}
       </p>
       <Heading class="card__title">{d.title[lang]}</Heading>
-      {d.placeholder && <PlaceholderBadge lang={lang} />}
     </div>
   </a>
 </article>

@@ -1,0 +1,45 @@
+order: 1
+featured: true
+placeholder: true
+consent: { obtained: false }
+title:
+  el: Ανομοιόμορφα άκρα και χρώμα στα μπροστινά δόντια
+  en: Uneven edges and colour on the front teeth
+summary:
+  el: Όψεις πορσελάνης για ομοιόμορφο σχήμα και φωτεινότερο, φυσικό χρώμα.
+  en: Porcelain veneers for an even shape and a brighter, natural colour.
+treatment: veneers
+category: aesthetic
+teeth: [13, 12, 11, 21, 22, 23]
+visits: 4
+duration: { el: 5 εβδομάδες, en: 5 weeks }
+shade: { before: A3, after: B1 }
+concern:
+  el: 'Παράδειγμα: ο ασθενής ενοχλούνταν από ένα σπασμένο άκρο και από το κιτρινωπό χρώμα των μπροστινών δοντιών.'
+  en: 'Example: the patient was bothered by a chipped edge and the yellowish colour of the front teeth.'
+plan:
+  el: 'Παράδειγμα: ψηφιακός σχεδιασμός χαμόγελου, δοκιμαστικό στο στόμα και έξι όψεις με ελάχιστη προετοιμασία.'
+  en: 'Example: digital smile design, an in-mouth trial, and six veneers with minimal preparation.'
+result:
+  el: 'Παράδειγμα: ομοιόμορφα άκρα, ισορροπημένες αναλογίες και χρώμα που ταιριάζει με το πρόσωπο.'
+  en: 'Example: even edges, balanced proportions and a colour that suits the face.'
+images:
+  before: ./before.jpg
+  after: ./after.jpg
+  gallery:
+    - {
+        src: ./smile.jpg,
+        caption: { el: Όψη χαμόγελου μετά τη θεραπεία, en: Smile view after treatment },
+      }
+    - { src: ./detail.jpg, caption: { el: Λεπτομέρεια, en: Close-up } }
+alt:
+  before:
+    {
+      el: 'Εικονογράφηση: μπροστινά δόντια με ανομοιόμορφα άκρα, σπασμένη γωνία και κιτρινωπό χρώμα',
+      en: 'Illustration: front teeth with uneven edges, a chipped corner and a yellowish colour',
+    }
+  after:
+    {
+      el: 'Εικονογράφηση: μπροστινά δόντια με ομοιόμορφα άκρα και φωτεινό, φυσικό χρώμα',
+      en: 'Illustration: front teeth with even edges and a bright, natural colour',
+    }

@@ -18,9 +18,15 @@ const t = useT(lang);
       <span class="tabular">{clinic.phone.display}</span>
     </span>
   </a>
-  <a class="mbar__item" href={mapsUrl()} target="_blank" rel="noopener">
+  <a
+    aria-describedby="new-tab-note"
+    class="mbar__item"
+    href={mapsUrl()}
+    target="_blank"
+    rel="noopener"
+  >
     <Icon name="pin" size={20} />
-    <span>{t('cta.directions')}<span class="visually-hidden"> {t('a11y.newTab')}</span></span>
+    <span>{t('cta.directions')}</span>
   </a>
   <a class="mbar__item" href={href(lang, '/contact/#hours')}>
     <Icon name="clock" size={20} />

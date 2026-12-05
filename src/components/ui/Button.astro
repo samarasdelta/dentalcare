@@ -25,6 +25,7 @@ const {
   class:list={['btn', `btn--${variant}`, cls]}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
+  aria-describedby={external ? 'new-tab-note' : undefined}
   {...rest}
 >
   {icon && iconPosition === 'start' && <Icon name={icon} size={18} />}

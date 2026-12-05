@@ -5,7 +5,6 @@ import Button from '../components/ui/Button.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import Icon from '../components/ui/Icon.astro';
 import MapCard from '../components/ui/MapCard.astro';
-import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import CompareSlider from '../components/cases/CompareSlider.astro';
 import { clinic, mapsUrl } from '../data/clinic';
 import { categoryNames, useT } from '../i18n/ui';
@@ -31,7 +30,7 @@ const leadTreatment = lead ? tIndex.get(lead.data.treatment.id) : undefined;
 const copy = {
   el: {
     metaTitle: 'Αισθητική Οδοντιατρική Θεσσαλονίκη',
-    description: `Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος. Αισθητική οδοντιατρική στη Θεσσαλονίκη: λεύκανση, όψεις ρητίνης και πορσελάνης, στεφάνες, εμφράξεις. Κουσκούρα 8, τηλ. ${clinic.phone.display}.`,
+    description: `Γκέλλυ Τάγαρη, χειρουργός οδοντίατρος στη Θεσσαλονίκη: όψεις ρητίνης και πορσελάνης, στεφάνες, εμφράξεις, λεύκανση. Κουσκούρα 8, τηλ. ${clinic.phone.display}.`,
     eyebrow: `Χειρουργός οδοντίατρος · ${clinic.address.city.el}`,
     h1: ['Αισθητική οδοντιατρική, με ', 'φυσικό', ' αποτέλεσμα.'],
     lead: 'Αισθητική και επανορθωτική οδοντιατρική στη Θεσσαλονίκη, με έμφαση τόσο στην υγεία του στόματος όσο και στο αισθητικό αποτέλεσμα.',
@@ -68,14 +67,14 @@ const copy = {
     tsAll: 'Όλες οι κριτικές στο Google',
     tsOn: 'στο Google',
     tsReviews: 'κριτικές',
-    tsTranslated: 'μετάφραση Google από τα ελληνικά',
-    tsReadMore: 'Συνέχεια στο Google',
+    tsTranslated: 'Μετάφραση από τα ελληνικά',
+    tsReadMore: 'Διαβάστε ολόκληρη την κριτική',
     vsEyebrow: 'Επισκεφθείτε μας',
     vsTitle: 'Το ραντεβού σας κλείνει με ένα τηλεφώνημα',
   },
   en: {
     metaTitle: 'Aesthetic Dentistry Thessaloniki',
-    description: `Gelly Tagari, dental surgeon. Aesthetic dentistry in Thessaloniki: whitening, resin and porcelain veneers, crowns, fillings. 8 Kouskoura Street, tel. +30 ${clinic.phone.display}.`,
+    description: `Gelly Tagari, dental surgeon in Thessaloniki: resin and porcelain veneers, crowns, fillings, whitening. 8 Kouskoura St, tel. +30 ${clinic.phone.display}.`,
     eyebrow: `Dental surgeon · ${clinic.address.city.en}`,
     h1: ['Aesthetic dentistry, with ', 'natural', ' results.'],
     lead: 'Aesthetic and restorative dentistry in Thessaloniki, with equal care for the health of your mouth and the look of your smile.',
@@ -112,8 +111,8 @@ const copy = {
     tsAll: 'All reviews on Google',
     tsOn: 'on Google',
     tsReviews: 'reviews',
-    tsTranslated: 'translated from Greek by Google',
-    tsReadMore: 'Read the full review on Google',
+    tsTranslated: 'Translated from Greek',
+    tsReadMore: 'Read the full review',
     vsEyebrow: 'Visit us',
     vsTitle: 'Booking takes one phone call',
   },
@@ -146,12 +145,8 @@ const copy = {
         <div>
           <dt class="eyebrow">{copy.address}</dt>
           <dd>
-            <a href={mapsUrl()} target="_blank" rel="noopener">
-              {clinic.address.street[lang]}, {clinic.address.city[lang]}<span
-                class="visually-hidden"
-              >
-                {t('a11y.newTab')}</span
-              >
+            <a aria-describedby="new-tab-note" href={mapsUrl()} target="_blank" rel="noopener">
+              {clinic.address.street[lang]}, {clinic.address.city[lang]}
             </a>
           </dd>
         </div>
@@ -168,7 +163,7 @@ const copy = {
           ? 'Η υποδοχή του ιατρείου: λευκός καμπυλωτός πάγκος, κυματιστοί τοίχοι με κρυφό φωτισμό και λαδί υφασμάτινος καναπές'
           : 'The clinic reception: a curved white desk, wave-shaped walls with hidden lighting and an olive fabric bench'}
         formats={['avif', 'webp']}
-        widths={[480, 720, 1000, 1200]}
+        widths={[400, 520, 640, 760, 900, 1040, 1200]}
         sizes="(min-width: 1240px) 520px, (min-width: 900px) 42vw, 92vw"
         loading="eager"
         fetchpriority="high"
@@ -191,7 +186,7 @@ const copy = {
             ? 'Πορτρέτο της οδοντιάτρου (ενδεικτική εικόνα)'
             : 'Portrait of the dentist (placeholder image)'}
           formats={['avif', 'webp']}
-          widths={[400, 700, 1000]}
+          widths={[360, 480, 600, 720, 860, 1000]}
           sizes="(min-width: 900px) 40vw, 92vw"
         />
       </div>
@@ -267,7 +262,6 @@ const copy = {
               </p>
               <h3>{lead.data.title[lang]}</h3>
               <p>{lead.data.summary[lang]}</p>
-              {lead.data.placeholder && <PlaceholderBadge lang={lang} />}
               <div>
                 <Button href={href(lang, `/cases/${lead.id}/`)} variant="secondary" icon="arrow">
                   {t('cases.view')}
@@ -340,20 +334,17 @@ const copy = {
                   </blockquote>
                   <p class="quotes__by">
                     <span>{rv.author}</span>
-                    <span class="muted">
-                      Google
-                      {rv.translatedFrom && ` · ${copy.tsTranslated}`}
-                    </span>
+                    {rv.translatedFrom && <span class="muted">{copy.tsTranslated}</span>}
                   </p>
                   {rv.truncated && (
                     <a
+                      aria-describedby="new-tab-note"
                       class="quotes__more-link"
                       href={clinic.googleProfile}
                       target="_blank"
                       rel="noopener"
                     >
                       {copy.tsReadMore}
-                      <span class="visually-hidden"> {t('a11y.newTab')}</span>
                     </a>
                   )}
                 </li>
@@ -364,7 +355,6 @@ const copy = {
                     “
                   </span>
                   <p>{copy.tsSlot}</p>
-                  <PlaceholderBadge lang={lang} />
                 </li>
               ))
         }
@@ -372,7 +362,6 @@ const copy = {
       <div class="quotes__more">
         <Button href={clinic.googleProfile} variant="secondary" icon="external" external>
           {copy.tsAll}
-          <span class="visually-hidden"> {t('a11y.newTab')}</span>
         </Button>
       </div>
     </div>
@@ -472,7 +461,7 @@ const copy = {
   }
   .hero__media :global(.hero__img) {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: var(--radius);
   }

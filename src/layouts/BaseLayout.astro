@@ -9,7 +9,6 @@ import SEO from '../components/layout/SEO.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import MobileBar from '../components/layout/MobileBar.astro';
-import { clinic } from '../data/clinic';
 import { useT } from '../i18n/ui';
 import { htmlLang, type Lang } from '../i18n/utils';
 
@@ -46,13 +45,7 @@ const t = useT(lang);
   </head>
   <body>
     <a class="skip" href="#main">{t('a11y.skip')}</a>
-    {
-      clinic.placeholder && (
-        <aside class="ph-notice" aria-label={t('placeholder.badge')}>
-          <p class="container">{t('placeholder.notice')}</p>
-        </aside>
-      )
-    }
+    <p id="new-tab-note" hidden>{t('a11y.newTab')}</p>
     <Header lang={lang} route={route} />
     <main id="main" tabindex="-1">
       <slot />
@@ -75,13 +68,6 @@ const t = useT(lang);
   }
   .skip:focus {
     top: 1rem;
-  }
-  .ph-notice {
-    background: var(--c-note-bg);
-    color: var(--c-note-fg);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    padding-block: 0.55rem;
   }
   main:focus {
     outline: none;

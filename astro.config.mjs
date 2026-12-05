@@ -8,7 +8,8 @@ export default defineConfig({
   site: 'https://samarasdelta.github.io',
   base: '/dentalcare',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // Inline all CSS into each page: no render-blocking stylesheet requests.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'el', locales: { el: 'el-GR', en: 'en' } },

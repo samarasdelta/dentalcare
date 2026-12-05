@@ -103,6 +103,16 @@ const copy = {
     ],
   },
 }[lang];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: copy.faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 const sections = [
   { id: 'first-visit', label: copy.first },
   { id: 'emergencies', label: copy.emergency },
@@ -110,7 +120,13 @@ const sections = [
 ];
 ---
 
-<BaseLayout lang={lang} title={copy.title} description={copy.description} route="/your-visit/">
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  route="/your-visit/"
+  jsonLd={[faqSchema]}
+>
   <PageHeader
     lang={lang}
     title={copy.title}

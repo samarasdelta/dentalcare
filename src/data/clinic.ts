@@ -10,6 +10,11 @@
  * notice and the `noindex` tag so search engines can list the site).
  */
 export const clinic = {
+  /**
+   * true = ask search engines not to index the site (adds `noindex`).
+   * Switch to false once the example case and the placeholder photos of the
+   * dentist and treatment room are replaced with real ones.
+   */
   placeholder: true,
 
   /** Short name used in the header, titles and footer. */

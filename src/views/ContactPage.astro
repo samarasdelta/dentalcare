@@ -4,7 +4,6 @@ import PageHeader from '../components/ui/PageHeader.astro';
 import Button from '../components/ui/Button.astro';
 import HoursTable from '../components/ui/HoursTable.astro';
 import MapCard from '../components/ui/MapCard.astro';
-import PlaceholderBadge from '../components/ui/PlaceholderBadge.astro';
 import { clinic, mapsUrl } from '../data/clinic';
 import { useT } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
@@ -76,8 +75,8 @@ const copy = {
               {clinic.address.street[lang]}<br />
               {`${clinic.address.postcode} ${clinic.address.city[lang]}`}
             </address>
-            <a href={mapsUrl()} target="_blank" rel="noopener">
-              {t('cta.openMaps')}<span class="visually-hidden"> {t('a11y.newTab')}</span>
+            <a aria-describedby="new-tab-note" href={mapsUrl()} target="_blank" rel="noopener">
+              {t('cta.openMaps')}
             </a>
           </dd>
         </div>
@@ -92,7 +91,6 @@ const copy = {
           )
         }
       </dl>
-      {clinic.placeholder && <PlaceholderBadge lang={lang} />}
     </div>
     <MapCard lang={lang} />
   </section>
