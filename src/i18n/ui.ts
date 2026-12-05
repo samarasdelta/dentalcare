@@ -128,8 +128,7 @@ const en: Record<Key, string> = {
   'hours.closed': 'Closed',
   'hours.byAppointment': 'Visits are by appointment.',
 
-  'placeholder.notice':
-    'Preview version. Some photos are placeholders and will be replaced.',
+  'placeholder.notice': 'Preview version. Some photos are placeholders and will be replaced.',
   'placeholder.badge': 'Placeholder',
   'placeholder.case':
     'Example case. The images are illustrations and the details are examples, not a real patient.',
