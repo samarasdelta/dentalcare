@@ -55,18 +55,44 @@ update the sitemap URL in `public/robots.txt`, and add the domain under Settings
 
 ### Adding a clinical case
 
-1. Create `src/content/cases/<slug>/` with `before.jpg`, `after.jpg` and any extra views.
-   Before and after must be taken from the same angle and cropped to the same size (3:2).
-2. Add `case.yaml` (copy an existing one). Key fields:
-   - `treatment`: the id of a treatment file (e.g. `veneers`)
-   - `category`: `prevention | aesthetic | restorative | implants | orthodontics`
-   - `teeth`: FDI numbers, e.g. `[12, 11, 21, 22]`, drawn on the tooth chart
-   - `shade`: optional VITA shades, e.g. `{ before: A3, after: B1 }`
-   - `alt`: describe what each image shows, in both languages
-   - `consent: { obtained: true, date: 2026-01-31 }`: **the build fails** for a real case
-     (`placeholder: false`) without recorded consent
-   - `featured: true` shows it on the home page
-3. Delete the example cases (all marked `placeholder: true`).
+There are no cases yet: the Cases page shows a "coming soon" message, and the home-page
+before/after section and the "Related cases" block on treatment pages stay hidden until the
+first case is added.
+
+1. Create `src/content/cases/<slug>/` (e.g. `resin-veneers-front-teeth`) with `before.jpg`,
+   `after.jpg` and any extra views. Before and after must be taken from the same angle and
+   cropped to the same size (3:2).
+2. Add `case.yaml` in that folder:
+
+```yaml
+order: 1
+featured: true # shows it on the home page
+placeholder: false
+consent: { obtained: true, date: 2026-01-31 } # required: the build fails without it
+title:
+  el: Ανομοιόμορφα άκρα και χρώμα στα μπροστινά δόντια
+  en: Uneven edges and colour on the front teeth
+summary:
+  el: Όψεις ρητίνης για ομοιόμορφο σχήμα και φωτεινότερο χρώμα.
+  en: Resin veneers for an even shape and a brighter colour.
+treatment: resin-veneers # id of a file in src/content/treatments/
+category: aesthetic # prevention | aesthetic | restorative | implants | orthodontics
+teeth: [13, 12, 11, 21, 22, 23] # FDI numbering, drawn on the tooth chart
+visits: 2 # optional
+duration: { el: 2 εβδομάδες, en: 2 weeks } # optional
+shade: { before: A3, after: B1 } # optional, VITA shades
+concern: { el: '…', en: '…' }
+plan: { el: '…', en: '…' }
+result: { el: '…', en: '…' }
+images:
+  before: ./before.jpg
+  after: ./after.jpg
+  gallery: # optional extra views
+    - { src: ./smile.jpg, caption: { el: Όψη χαμόγελου, en: Smile view } }
+alt:
+  before: { el: 'Περιγραφή της φωτογραφίας πριν', en: 'Description of the before photo' }
+  after: { el: 'Περιγραφή της φωτογραφίας μετά', en: 'Description of the after photo' }
+```
 
 The build validates every field (`src/content.config.ts`), so a typo fails loudly instead of
 producing a broken page.

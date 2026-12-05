@@ -20,12 +20,18 @@ const present = categories.filter((c) => cases.some((x) => x.data.category === c
 const copy = {
   el: {
     title: 'Κλινικά περιστατικά',
+    emptyTitle: 'Τα περιστατικά του ιατρείου θα δημοσιευτούν σύντομα',
+    emptyText:
+      'Ετοιμάζουμε φωτογραφίες πριν και μετά από θεραπείες του ιατρείου. Μέχρι τότε, καλέστε μας για να συζητήσουμε τη δική σας περίπτωση.',
     lead: 'Επιλεγμένες θεραπείες από το ιατρείο, με φωτογραφίες πριν και μετά, το σχέδιο θεραπείας και τα δόντια που αντιμετωπίστηκαν.',
     description:
       'Κλινικά περιστατικά με φωτογραφίες πριν και μετά: όψεις, λεύκανση, εμφυτεύματα, ορθοδοντική και αποκαταστάσεις.',
   },
   en: {
     title: 'Clinical cases',
+    emptyTitle: 'The clinic’s cases will be published soon',
+    emptyText:
+      'We are preparing before and after photographs of treatments from the clinic. In the meantime, call us to talk about your own case.',
     lead: 'Selected treatments from the clinic, with before and after photographs, the treatment plan and the teeth treated.',
     description:
       'Clinical cases with before and after photographs: veneers, whitening, implants, orthodontics and restorations.',
@@ -42,49 +48,70 @@ const countText = (n: number) => (n === 1 ? t('cases.count.one') : t('cases.coun
     crumbs={[{ label: t('nav.home'), href: href(lang, '/') }, { label: copy.title }]}
   />
 
-  <section
-    class="container cases"
-    data-case-filter
-    data-one={t('cases.count.one')}
-    data-many={t('cases.count.many', { n: '{n}' })}
-  >
-    <div class="filter">
-      <div class="filter__chips" role="group" aria-label={t('cases.filterLabel')}>
-        <button type="button" class="chip" data-filter="all" aria-pressed="true"
-          >{t('cases.all')}</button
-        >
-        {
-          present.map((c) => (
-            <button type="button" class="chip" data-filter={c} aria-pressed="false">
-              {categoryNames[lang][c]}
+  {
+    cases.length > 0 ? (
+      <section
+        class="container cases"
+        data-case-filter
+        data-one={t('cases.count.one')}
+        data-many={t('cases.count.many', { n: '{n}' })}
+      >
+        <div class="filter">
+          <div class="filter__chips" role="group" aria-label={t('cases.filterLabel')}>
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">
+              {t('cases.all')}
             </button>
-          ))
-        }
-      </div>
-      <p class="filter__count tabular" aria-live="polite" data-count>{countText(cases.length)}</p>
-    </div>
+            {present.map((c) => (
+              <button type="button" class="chip" data-filter={c} aria-pressed="false">
+                {categoryNames[lang][c]}
+              </button>
+            ))}
+          </div>
+          <p class="filter__count tabular" aria-live="polite" data-count>
+            {countText(cases.length)}
+          </p>
+        </div>
 
-    <div class="grid">
-      {
-        cases.map((c, i) => (
-          <CaseCard
-            lang={lang}
-            entry={c}
-            treatmentTitle={tIndex.get(c.data.treatment.id)?.data.title[lang] ?? ''}
-            headingLevel="h2"
-            eager={i < 3}
-          />
-        ))
-      }
-    </div>
+        <div class="grid">
+          {cases.map((c, i) => (
+            <CaseCard
+              lang={lang}
+              entry={c}
+              treatmentTitle={tIndex.get(c.data.treatment.id)?.data.title[lang] ?? ''}
+              headingLevel="h2"
+              eager={i < 3}
+            />
+          ))}
+        </div>
 
-    <Note>{t('cases.disclaimer')}</Note>
-  </section>
+        <Note>{t('cases.disclaimer')}</Note>
+      </section>
+    ) : (
+      <section class="container empty" aria-labelledby="empty-h">
+        <h2 id="empty-h">{copy.emptyTitle}</h2>
+        <p class="lede">{copy.emptyText}</p>
+      </section>
+    )
+  }
 
-  <CallBand lang={lang} title={t('cases.similar')} text={t('cases.similarText')} />
+  <CallBand
+    lang={lang}
+    title={cases.length ? t('cases.similar') : undefined}
+    text={cases.length ? t('cases.similarText') : undefined}
+  />
 </BaseLayout>
 
 <style>
+  .empty {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--section);
+  }
+  .empty h2 {
+    font-size: var(--t-xl);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--c-line);
+  }
   .cases {
     display: grid;
     gap: var(--space-7);

@@ -91,22 +91,26 @@ const label = t('nav.treatments');
     </aside>
   </div>
 
-  <section class="section band-surface" aria-labelledby="rel-h">
-    <div class="container">
-      <h2 id="rel-h" class="rel__h">{t('tr.relatedCases')}</h2>
-      {
-        related.length ? (
-          <div class="rel__grid">
-            {related.map((c) => (
-              <CaseCard lang={lang} entry={c} treatmentTitle={d.title[lang]} />
-            ))}
-          </div>
-        ) : (
-          <p class="muted">{t('tr.noCases')}</p>
-        )
-      }
-    </div>
-  </section>
+  {
+    related.length > 0 && (
+      <section class="section band-surface" aria-labelledby="rel-h">
+        <div class="container">
+          <h2 id="rel-h" class="rel__h">
+            {t('tr.relatedCases')}
+          </h2>
+          {related.length ? (
+            <div class="rel__grid">
+              {related.map((c) => (
+                <CaseCard lang={lang} entry={c} treatmentTitle={d.title[lang]} />
+              ))}
+            </div>
+          ) : (
+            <p class="muted">{t('tr.noCases')}</p>
+          )}
+        </div>
+      </section>
+    )
+  }
 
   <section class="section" aria-labelledby="more-h">
     <div class="container">
