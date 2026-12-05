@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import Button from '../components/ui/Button.astro';
-import HoursTable from '../components/ui/HoursTable.astro';
 import MapCard from '../components/ui/MapCard.astro';
 import { clinic, mapsUrl } from '../data/clinic';
 import { useT } from '../i18n/ui';
@@ -18,30 +17,20 @@ const copy = {
   el: {
     title: 'Επικοινωνία',
     lead: 'Για ραντεβού ή οποιαδήποτε ερώτηση, καλέστε μας. Αν δεν απαντήσουμε αμέσως, είμαστε πιθανότατα με ασθενή: θα σας καλέσουμε πίσω.',
-    description: 'Τηλέφωνο, διεύθυνση, email και ωράριο του ιατρείου. Για ραντεβού, καλέστε μας.',
+    description:
+      'Τηλέφωνο, διεύθυνση και ωράριο του οδοντιατρείου Γκέλλυ Τάγαρη στη Θεσσαλονίκη. Για ραντεβού, καλέστε μας.',
     phone: 'Τηλέφωνο',
     email: 'Email',
     address: 'Διεύθυνση',
-    getting: 'Πώς θα έρθετε',
-    gettingItems: [
-      ['Με μέσα μεταφοράς', 'Η πλησιέστερη στάση ή σταθμός θα αναφερθεί εδώ.'],
-      ['Με αυτοκίνητο', 'Πληροφορίες για στάθμευση κοντά στο ιατρείο θα αναφερθούν εδώ.'],
-      ['Προσβασιμότητα', 'Εδώ θα αναφερθεί αν υπάρχει ανελκυστήρας ή πρόσβαση χωρίς σκαλοπάτια.'],
-    ],
   },
   en: {
     title: 'Contact',
     lead: 'For an appointment or any question, please call us. If we can’t answer straight away, we are probably with a patient: we will call you back.',
-    description: 'Phone, address, email and opening hours. To book an appointment, call us.',
+    description:
+      'Phone, address and opening hours of Gelly Tagari’s dental clinic in Thessaloniki. To book an appointment, call us.',
     phone: 'Phone',
     email: 'Email',
     address: 'Address',
-    getting: 'Getting here',
-    gettingItems: [
-      ['By public transport', 'The nearest stop or station will be listed here.'],
-      ['By car', 'Parking information near the clinic will be listed here.'],
-      ['Accessibility', 'Whether there is a lift or step-free access will be noted here.'],
-    ],
   },
 }[lang];
 ---
@@ -94,29 +83,6 @@ const copy = {
     </div>
     <MapCard lang={lang} />
   </section>
-
-  <section class="section band-surface" id="hours" aria-labelledby="hours-h">
-    <div class="container info">
-      <div class="info__col">
-        <h2 id="hours-h">{t('hours.title')}</h2>
-        <HoursTable lang={lang} />
-        <p class="muted">{t('hours.byAppointment')}</p>
-      </div>
-      <div class="info__col">
-        <h2>{copy.getting}</h2>
-        <dl class="getting">
-          {
-            copy.gettingItems.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -163,34 +129,8 @@ const copy = {
     font-style: normal;
     margin-bottom: 0.25rem;
   }
-  .info {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-7) clamp(2rem, 6vw, 6rem);
-  }
-  .info__col {
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
-  }
-  .getting {
-    border-top: 1px solid var(--c-line);
-  }
-  .getting > div {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 0.9rem;
-    border-bottom: 1px solid var(--c-line);
-  }
-  .getting dt {
-    font-weight: 600;
-  }
-  .getting dd {
-    color: var(--c-muted);
-  }
   @media (max-width: 860px) {
-    .contact,
-    .info {
+    .contact {
       grid-template-columns: minmax(0, 1fr);
     }
   }

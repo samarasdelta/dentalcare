@@ -42,9 +42,10 @@ const links = [
         }
       </p>
     </div>
-    <div>
+    <div id="hours">
       <p class="eyebrow">{t('hours.title')}</p>
       <HoursTable lang={lang} tone="dark" />
+      <p class="footer__note">{t('hours.byAppointment')}</p>
     </div>
     <nav aria-label={t('footer.explore')}>
       <p class="eyebrow">{t('footer.explore')}</p>
@@ -103,6 +104,10 @@ const links = [
   .footer__links a:hover,
   .footer__meta a:hover {
     text-decoration: underline;
+  }
+  .footer__note {
+    color: var(--c-on-dark-muted);
+    font-size: var(--t-sm);
   }
   .footer__links {
     list-style: none;
